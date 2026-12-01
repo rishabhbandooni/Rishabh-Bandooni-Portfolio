@@ -1,7 +1,7 @@
 "use client";
 import Image from "next/image";
 import Link from "next/link";
-import { LazyMotion, domAnimation, useReducedMotion, useScroll, useTransform, type MotionValue } from "motion/react";
+import { LazyMotion, domAnimation, useScroll, useTransform, type MotionValue } from "motion/react";
 import * as m from "motion/react-m";
 import dynamic from "next/dynamic";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -37,17 +37,11 @@ export function Projects({ projects }: { projects: Project[] }) {
 
 function Card({ p, i, onOpen }: { p: Project; i: number; onOpen: (el: HTMLElement) => void }) {
   const ref = useRef<HTMLButtonElement>(null);
-  const reduce = useReducedMotion();
-  // Parallax: each layer moves at its own speed while the card crosses the screen
+  // Parallax: each layer moves at its own speed while the card crosses the screen (switched off in CSS for reduced motion)
   const { scrollYProgress: through } = useScroll({ target: ref, offset: ["start end", "end start"] });
-  // Entrance: the card rises and settles as it comes in
-  const { scrollYProgress: enter } = useScroll({ target: ref, offset: ["start end", "start 0.6"] });
-  const yA = useTransform(through, [0, 1], reduce ? [0, 0] : [34, -34]);
-  const yB = useTransform(through, [0, 1], reduce ? [0, 0] : [-30, 30]);
-  const yC = useTransform(through, [0, 1], reduce ? [0, 0] : [12, -12]);
-  const opacity = useTransform(enter, [0, 1], reduce ? [1, 1] : [0.35, 1]);
-  const scale = useTransform(enter, [0, 1], reduce ? [1, 1] : [0.955, 1]);
-  const lift = useTransform(enter, [0, 1], reduce ? [0, 0] : [60, 0]);
+  const yA = useTransform(through, [0, 1], [34, -34]);
+  const yB = useTransform(through, [0, 1], [-30, 30]);
+  const yC = useTransform(through, [0, 1], [12, -12]);
 
   const spot = (e: React.PointerEvent) => {
     if (e.pointerType !== "mouse" || !ref.current) return;
@@ -57,7 +51,7 @@ function Card({ p, i, onOpen }: { p: Project; i: number; onOpen: (el: HTMLElemen
   };
 
   return (
-    <m.div style={{ opacity, scale, y: lift }}>
+    <div>
       <button ref={ref} type="button" className={`wc${i % 2 ? " flip" : ""}${p.tall ? " tall" : ""}`} id={`p-${p.slug}`} data-w={p.slug}
         onPointerMove={spot} onClick={() => onOpen(ref.current!)}>
         <span className="pic" style={{ background: p.tone }}>
@@ -97,7 +91,7 @@ function Card({ p, i, onOpen }: { p: Project; i: number; onOpen: (el: HTMLElemen
           </span>
         </span>
       </button>
-    </m.div>
+    </div>
   );
 }
 

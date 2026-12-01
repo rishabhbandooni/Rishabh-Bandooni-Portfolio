@@ -44,7 +44,7 @@ export function Skills({ skills, uses }: { skills: SkillGroup[]; uses: Record<st
     <div className="skills-box" ref={box}>
       <div className="notes">
         {skills.map((g, i) => (
-          <div key={g.t} className="note reveal" style={{ "--r": `${TILT[i % 8]}deg`, background: `var(${TONES[i % 8]})` } as React.CSSProperties}>
+          <div key={g.t} className="note" style={{ "--r": `${TILT[i % 8]}deg`, background: `var(${TONES[i % 8]})` } as React.CSSProperties}>
             <b>{g.t}</b>
             <ul>
               {g.d.map((d) => (

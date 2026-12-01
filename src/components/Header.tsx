@@ -1,0 +1,47 @@
+"use client";
+import Link from "next/link";
+import { useEffect, useState } from "react";
+import { ThemeToggle } from "./ThemeToggle";
+
+type State = "top" | "hidden" | "mono";
+const MOBILE = "(max-width: 860px)";
+const TOP = 64; // within this many px of the top, the full name shows
+const THRESHOLD = 8; // ignore scroll jitter smaller than this
+
+/**
+ * Desktop: name and theme switch stay pinned top left, as before.
+ * Mobile: the full name sits top left and the switch top right (the switch scrolls away with the page).
+ * Scrolling down fades the name out; scrolling up brings back a compact "RB"; the top restores the full name.
+ */
+export function Header({ name }: { name: string }) {
+  const [state, setState] = useState<State>("top");
+
+  useEffect(() => {
+    const mq = matchMedia(MOBILE);
+    let last = scrollY, raf = 0;
+    const run = () => {
+      raf = 0;
+      const y = scrollY;
+      if (!mq.matches || y <= TOP) { setState("top"); last = y; return; }
+      const d = y - last;
+      if (Math.abs(d) < THRESHOLD) return;
+      setState(d > 0 ? "hidden" : "mono");
+      last = y;
+    };
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(run); };
+    // A reload part-way down the page starts with the monogram, so there's always a way home
+    raf = requestAnimationFrame(() => { raf = 0; if (mq.matches && scrollY > TOP) setState("mono"); });
+    addEventListener("scroll", onScroll, { passive: true });
+    mq.addEventListener("change", run);
+    return () => { removeEventListener("scroll", onScroll); mq.removeEventListener("change", run); cancelAnimationFrame(raf); };
+  }, []);
+
+  const fullHidden = state !== "top";
+  return (
+    <div className="corner" data-state={state}>
+      <Link className="name" href="/#top" aria-hidden={fullHidden || undefined} tabIndex={fullHidden ? -1 : undefined}>{name}</Link>
+      <Link className="monogram" href="/#top" aria-label={`${name}, back to top`} aria-hidden={state !== "mono" || undefined} tabIndex={state === "mono" ? undefined : -1}>RB</Link>
+      <ThemeToggle />
+    </div>
+  );
+}

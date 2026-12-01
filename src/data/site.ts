@@ -784,25 +784,49 @@ export const uses: Record<string, [string, string][]> = {
   ]
 };
 
-export const ai: { t: string; d: string }[] = [
-  {
-    "t": "Agents in parallel",
-    "d": "I split work into narrow tasks and run several agents at once (Claude Code, Codex), each on its own files so their changes never collide."
-  },
-  {
-    "t": "The brief is the prompt",
-    "d": "Before any agent writes code, I write the spec: rules, quality bar, examples and what's out of scope. Good output starts there."
-  },
-  {
-    "t": "Nothing merges on trust",
-    "d": "Tests, types, lint and custom validators decide. On LearnIT, 874 checks prove each solution passes and each starter fails."
-  },
-  {
-    "t": "I'm the reviewer",
-    "d": "I read every diff, measure it, and decide what ships. AI makes me faster; it doesn't make the call."
-  }
+/** How I work with AI: I own the system and the decisions; AI speeds up the drafting. */
+export const aiOwn: { t: string; d: string }[] = [
+  { t: "Architecture and boundaries", d: "What runs on the server, what reaches the browser, and how the code is split into modules an agent can't tangle." },
+  { t: "Security", d: "Model keys and user tokens stay on the server, every request is authenticated, and model output is validated before anything uses it." },
+  { t: "The spec", d: "Rules, quality bar, examples and what's out of scope, written before any agent touches code." },
+  { t: "Review and the final call", d: "I read every diff, run it, measure it and decide what ships." },
+];
+export const aiHelps: string[] = [
+  "Drafting code against my spec, several agents in parallel on separate files",
+  "Research with sources I can check",
+  "Boilerplate, test scaffolding and first drafts of content",
+  "A second opinion in code review",
+];
+/** AI features I built into products, and the guardrails around them. */
+export const aiBuilt: { where: string; t: string; d: string }[] = [
+  { where: "PetuFit coach", t: "The model proposes, people decide", d: "Gemini runs only in server functions with a secret key. Every answer is checked before the app sees it, nothing is saved until you approve it, and daily caps per person (10 coach chats, 15 food scans) keep it free to run." },
+  { where: "LearnIT hints", t: "Fails gracefully", d: "Hints never contain code. The model gets 8 seconds; if it's slow or missing, learners get the hand-written hint instead." },
+  { where: "LearnIT curriculum", t: "Gated by tests", d: "Research agents, then my brief, then writer agents. Nothing went live until 874 checks passed: every solution passes its tests and every starter fails them." },
 ];
 export const aiStat: Stat = {
   "v": "52 weeks",
   "l": "of curriculum drafted by agents, every exercise proven by tests before it went live"
 };
+
+/** Three senior-level stories, shown as self-drawing blueprints in "How I work". Every line comes from the résumé. */
+export type CraftItem = { area: string; big: string; unit: string; sub: string; title: string; body: string; where: string[] };
+export const craft: CraftItem[] = [
+  {
+    area: "Architecture", big: "1", unit: "codebase", sub: "several brands · 5 languages",
+    title: "Many brands, one codebase",
+    body: "Each operator brand is a config file validated with Zod, plus theme variables and CSS Modules. A redesign for one brand ships without touching the others.",
+    where: ["Sigma World", "Next.js 16", "Zod"],
+  },
+  {
+    area: "Quality", big: "Every", unit: "pull request", sub: "Playwright · visual regression · Vitest",
+    title: "Every pull request proves itself",
+    body: "End-to-end tests, visual regression and Vitest run on every pull request in GitHub Actions, on TypeScript types generated from the OpenAPI spec. A broken layout is caught before merge, and a changed endpoint fails the build.",
+    where: ["Sigma World", "Playwright", "OpenAPI"],
+  },
+  {
+    area: "Performance", big: "90+", unit: "Lighthouse", sub: "in all four categories on mtap",
+    title: "Fast on the phones people actually use",
+    body: "Server rendering, compressed images, lazy loading and structured data took mtap above 90 in every Lighthouse category. I rebuilt So City with SSR to improve FCP and LCP, and made Suzuki's media-heavy pages lighter.",
+    where: ["Webcubator", "So City", "Suzuki Digital"],
+  },
+];

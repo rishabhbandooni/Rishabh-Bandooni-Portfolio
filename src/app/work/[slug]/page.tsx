@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
 /** The same case study as the sheet on the home page, as its own shareable page. */
 export default function CaseStudyPage({ params }: { params: Params }) {
   return (
-    <main id="main" className="casepage">
+    <main id="main" className="casepage" tabIndex={-1}>
       <div className="wrap"><Link className="btn back" href="/#work">← All work</Link></div>
       <Suspense fallback={null}>
         <CaseStudy params={params} />

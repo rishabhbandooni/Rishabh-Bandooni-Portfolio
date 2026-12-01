@@ -1,14 +1,16 @@
 import type { Metadata, Viewport } from "next";
 import { Hanken_Grotesk, IBM_Plex_Mono } from "next/font/google";
-import Link from "next/link";
 import "./globals.css";
 import { profile } from "@/data/site";
 import { SITE_URL } from "@/lib/url";
 import { THEME_SCRIPT } from "@/lib/theme";
-import { ThemeToggle } from "@/components/ThemeToggle";
+import { Header } from "@/components/Header";
+import { BackToTop } from "@/components/BackToTop";
 
-const hanken = Hanken_Grotesk({ subsets: ["latin"], weight: ["500", "600", "700", "800"], variable: "--font-hanken", display: "swap" });
-const plex = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-plex", display: "swap" });
+// One variable font file for every heading weight, so the first screen waits on a single download
+const hanken = Hanken_Grotesk({ subsets: ["latin"], variable: "--font-hanken", display: "swap" });
+// Labels only, never in the first screen's headline: load it without competing with the headline font
+const plex = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-plex", display: "swap", preload: false });
 
 const title = `${profile.name}: ${profile.role}`;
 const description = "Senior frontend engineer in Delhi NCR with 5+ years of React, Next.js and TypeScript. Case studies on PetuFit, LearnIT and Saanjali's Universe: the decisions, what they cost, and how to check them.";
@@ -56,11 +58,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       </head>
       <body data-w="home" suppressHydrationWarning>
         <a href="#main" className="skip">Skip to content</a>
-        <div className="corner">
-          <Link className="name" href="/#top">{profile.name}</Link>
-          <ThemeToggle />
-        </div>
+        <Header name={profile.name} />
         {children}
+        <BackToTop />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person).replace(/</g, "\\u003c") }} />
       </body>
     </html>

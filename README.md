@@ -12,13 +12,13 @@ One page, designed to read like a short story: who I am, how I work, three produ
 
 | Section | What it does |
 | --- | --- |
-| **Intro** | A clean hero with my role, a short intro, and one-tap jumps to each project. |
-| **How I work** | The line *"I care about the parts users never see but always feel"* lights up word by word as you scroll. Beside it (below it on phones), three small live proofs: Lighthouse rings that count up to 90+, a save button that never says "Saved" while offline, and a toolbar that shows keyboard support (Tab, Enter, Esc). |
+| **Intro** | A clean hero with my role, a short intro, and buttons to the work and the resume. Headline, description and buttons fade in once, one after another. |
 | **Work** | PetuFit, LearnIT and Saanjali's Universe. Large, slightly angled phone and browser shots with scroll parallax, a strip of key facts under each, and the numbers that matter. |
 | **Case studies** | Tap a project and its case study rises from the bottom as a sheet. You can drag it down to close, or flick it. Each one has the problem, a decision log (what each choice gained and what it cost), the numbers, a "check it yourself" list and what's next. Each also has its own page at `/work/<slug>`. |
-| **Skills** | Grouped as sticky notes. Tap any skill to see where I used it, at work or in my own projects. |
-| **AI** | *Agents draft. Tests decide. I ship.* How I run agents in parallel, write the brief, gate their output with tests, and stay the reviewer. |
+| **How I work** | The line *"I care about the parts users never see but always feel"* lights up word by word as it comes into view. Beside it, three senior-level stories drawn as blueprints that sketch themselves: several brands flowing through validated config into one codebase, a pull request passing Vitest, end-to-end and visual checks before merge, and four Lighthouse scores filling to 90+. Pick a story with the tabs or the arrow keys. |
 | **Experience** | Sigma World, Suzuki Digital, Webcubator and So City on a timeline whose line draws itself as you read. |
+| **AI** | *Agents draft. Tests decide. I ship.* What I own (architecture and boundaries, security, the spec, review and the final call) set apart from where AI helps (drafts against my spec, research, scaffolding, a second opinion). Below it, AI features I built into products with their guardrails: PetuFit's coach runs server-side with validated answers and daily caps, LearnIT's hints time out and fall back to hand-written ones, and its curriculum went live only after 874 checks. |
+| **Skills** | Grouped as sticky notes. Tap any skill to see where I used it, at work or in my own projects. |
 | **Contact** | Email (with a small copy button), LinkedIn, GitHub and the résumé PDF. |
 
 ### Colour as you scroll
@@ -31,6 +31,9 @@ The button next to my name switches the theme: **System** (the default, follows 
 
 ### Finding your way
 
+- **Header on phones:** the name sits top left and the theme switch top right. Scrolling down fades the name out; scrolling back up shows a compact "RB" that returns you to the top.
+- **Back to top:** a small button appears only near the end of the page.
+- **Sections:** each section's content fades up once as it comes into view, with ordinary native scrolling throughout (no snapping or scroll locking).
 - **Wide screens:** a reading rail on the left. The dot follows your place, and you can drag it (it rubber-bands at the ends and lands where a flick points) or click a label.
 - **Phones and tablets:** the rail becomes a small dock at the bottom.
 
@@ -100,14 +103,16 @@ src/
     Rail.tsx              reading rail (desktop) and dock (mobile)
     World.tsx             blends the page colours by scroll position
     ThemeToggle.tsx       System / Light / Dark switch
-    Craft.tsx             "How I work": lit sentence and three live proofs
+    Craft.tsx             "How I work": lit sentence and the self-drawing blueprints
+    Header.tsx            name, RB monogram and theme switch
+    BackToTop.tsx         back-to-top button near the end of the page
     Projects.tsx          project cards, parallax, swipe-up case sheet
     CaseContent.tsx       the case study itself (used by the sheet and the page)
     Skills.tsx            sticky-note skills with the "where I used it" card
     Lanes.tsx             the agents diagram in the AI section
     Timeline.tsx          experience timeline
     CopyEmail.tsx         copy-email button
-    Reveal.tsx            fade-in on scroll
+    Reveal.tsx            section content entrance, once per page load
   data/
     site.ts               all the content: profile, projects, jobs, skills, where each skill was used
   lib/
