@@ -7,7 +7,9 @@ export type Project = {
   slug: string; name: string; kind: string; hook: string; year: string; url: string; host: string; tone: string;
   imgs: Shot[]; tall?: boolean;
   /** A public page to explore when the live site itself is private. */
-  peek?: { url: string; host: string }; line: string; built: string; role: string; stack: string[]; problem: string;
+  peek?: { url: string; host: string };
+  /** What the product does, shown before the decision log. */
+  features?: { t: string; d: string }[]; line: string; built: string; role: string; stack: string[]; problem: string;
   decisions: Decision[]; proof: string[]; numbers: Stat[]; next: string;
 };
 export type Job = { company: string; role: string; dates: string; from: number; place: string; line: string; points: string[] };
@@ -55,6 +57,40 @@ export const projects: Project[] = [
     "line": "Workouts and home food in one app. I wanted to log bench press and dal-roti in the same place.",
     "hook": "Knows what a katori of dal is, and reads your Garmin to tell you whether to train today.",
     "built": "I started from the open-source openGym tracker and built on it. The home screen, cards and the simple and detailed views are all driven by data. I added notifications, and sync with Garmin, Apple Watch, Fitbit and Pixel Watch: sleep, heart rate, HRV and steps become a morning verdict to train as planned, go lighter or rest.",
+    "features": [
+      {
+        "t": "Log a workout in seconds",
+        "d": "Sets, reps and weights with plate and dumbbell helpers, supersets, swipe to edit, a rest timer, and personal records flagged the moment you lift them."
+      },
+      {
+        "t": "Snap a whiteboard",
+        "d": "Photograph a workout written on a gym board or in a notebook, and the coach reads it into exercises and sets for you to check."
+      },
+      {
+        "t": "Log food the way you'd say it",
+        "d": "Search about 1,900 Indian foods offline (dahi, chawal, doodh), snap a photo of your plate, describe a meal in a sentence, or scan a packet's nutrition label. Every AI estimate is editable before it's saved."
+      },
+      {
+        "t": "Ustaad, the AI coach",
+        "d": "Drafts a week of training and food targets for you to approve, writes a Sunday review, explains form-check angles in plain words, and compares progress photos only when you ask."
+      },
+      {
+        "t": "Knows when to push",
+        "d": "Turns sleep, HRV and resting heart rate from your watch into a morning call: train as planned, go lighter or rest. It also spots a stalled lift and suggests a lighter week."
+      },
+      {
+        "t": "Progress you can see",
+        "d": "History, stats, muscle balance, measurements and side-by-side progress photos."
+      },
+      {
+        "t": "Train with friends",
+        "d": "A feed with cheers, chats and shared challenges."
+      },
+      {
+        "t": "For beginners and lifters",
+        "d": "A Simple mode that shows only today and the week, a Detailed mode with every tool, 18 languages, installable and offline."
+      }
+    ],
     "role": "Product, design and engineering. Built on the open-source openGym.",
     "stack": [
       "React 19",
@@ -91,7 +127,10 @@ export const projects: Project[] = [
         "a": "MediaPipe pose detection loads only when you open the form check, and the video never leaves the phone.",
         "gain": "Privacy, and no server bill",
         "cost": "A lighter model than a server would give me"
-      }
+      },
+      {"q": "AI that can't break the app", "a": "Every model answer is parsed and range-checked on the server before the app sees it; a malformed reply becomes a clear error, not bad data in your log. The model gets a short profile summary, never your history.", "gain": "Wrong numbers never reach a person's log, and requests stay small and cheap", "cost": "More validation code for every new AI feature"},
+      {"q": "One app for beginners and lifters", "a": "Simple and Detailed modes share the same logging screen and data; only the home and navigation change, and switching never touches what you've logged.", "gain": "New users aren't overwhelmed and experienced lifters keep every tool", "cost": "Two home layouts to design and test"},
+      {"q": "Confidence to keep shipping", "a": "518 test files cover the app and the server functions: logging edge cases like plates, supersets and swipes, the coach's failure paths, and the health parsers.", "gain": "I can refactor big screens without breaking someone's training log", "cost": "Writing tests alongside every feature takes time"}
     ],
     "proof": [
       "Open the guest app, turn on airplane mode, and search for 'dahi'. Results still appear.",
@@ -133,6 +172,40 @@ export const projects: Project[] = [
     "hook": "Answers stay locked on the server until you sign in, so nobody can peek at a solution.",
     "line": "A 52-week plan for frontend interviews, with problems that run against real tests in the browser.",
     "built": "Lessons, quizzes, coding problems, spaced re-solves and timed machine-coding rounds in one daily plan.",
+    "features": [
+      {
+        "t": "One calm daily plan",
+        "d": "52 weeks on a calendar. Each day already says what to do: a lesson, a quiz and problems, with nothing to choose."
+      },
+      {
+        "t": "Lessons with recall quizzes",
+        "d": "Short, interview-grade quizzes after each lesson, so you check what stuck instead of re-reading."
+      },
+      {
+        "t": "Real code, real tests",
+        "d": "A CodeMirror editor where your solution runs against real tests in the browser, with helpers for linked lists, trees and fake timers."
+      },
+      {
+        "t": "Re-solves that beat forgetting",
+        "d": "Problems come back from a blank file after 3 and 21 days, placed straight into your plan."
+      },
+      {
+        "t": "Machine-coding rounds",
+        "d": "Timed UI build tasks with a checklist, the way real frontend rounds run."
+      },
+      {
+        "t": "Hints that teach",
+        "d": "Levelled hints that never contain code, so you still write the solution yourself."
+      },
+      {
+        "t": "Progress on every device",
+        "d": "Sign in once and your plan, attempts and streak follow you."
+      },
+      {
+        "t": "Keyboard-first",
+        "d": "Run, check and move between problems without reaching for the mouse."
+      }
+    ],
     "role": "Product, design, engineering and the curriculum pipeline.",
     "stack": [
       "Next.js 16",
@@ -162,7 +235,9 @@ export const projects: Project[] = [
         "a": "Research agents wrote sourced reports, I turned them into a brief, and writer agents drafted the weeks. Nothing ships unless it passes 874 checks: every solution passes its own tests and every starter fails them.",
         "gain": "52 weeks of content I can trust",
         "cost": "Slower than letting a model write freely"
-      }
+      },
+      {"q": "Hints that teach instead of answer", "a": "Hints come in levels and never include code. A model writes them on demand, but it gets 8 seconds; if it's slow or unavailable, the hand-written hint for that level appears instead.", "gain": "Practice never stalls on a slow model, and nobody gets handed the answer", "cost": "Every problem needs hand-written hints as the fallback"},
+      {"q": "Remembering beats re-reading", "a": "Based on spacing research, solved problems return from a blank file after 3 and 21 days, and the scheduler fits them into the daily plan.", "gain": "You prove you can still solve it, not that you recognise it", "cost": "Some days carry a re-solve on top of new work"}
     ],
     "proof": [
       "Signed out, open any lesson URL. You only see the sign-in screen.",
@@ -204,6 +279,32 @@ export const projects: Project[] = [
     ],
     "line": "A solar system I built for a friend's birthday. Every planet opens a room built around something she loves.",
     "built": "You scroll through space, and the planets open into a cinema, a library, a music observatory and a wardrobe. The Moon is built from NASA's Lunar Reconnaissance Orbiter data, Pluto wears New Horizons' colour map, and there's a black hole and a Milky Way you can zoom out to.",
+    "features": [
+      {
+        "t": "A solar system you scroll through",
+        "d": "Scrolling flies the camera from planet to planet. Click one and the camera flies in before its room opens."
+      },
+      {
+        "t": "Every planet is a room",
+        "d": "A cinema, a library, a sound observatory, a wardrobe, and two silent animated short films you advance by scrolling."
+      },
+      {
+        "t": "A Moon built from NASA data",
+        "d": "Colour from NASA's LROC mosaic and relief from the LRO laser altimeter. Lit by the same Sun as Earth, so phases, earthshine and libration simply happen."
+      },
+      {
+        "t": "Zoom out to the galaxy",
+        "d": "Past Pluto in its New Horizons colours to a black hole and the Milky Way, with a \"light-years from home\" readout inspired by NASA Eyes."
+      },
+      {
+        "t": "Real things inside",
+        "d": "Films from TMDB, books from Google Books, and music from Spotify with lyrics, all chosen for one person."
+      },
+      {
+        "t": "A door for one visitor",
+        "d": "A Wordle-style word gate, then a password. The solar system itself is public to explore."
+      }
+    ],
     "role": "Concept, art direction, 3D and engineering.",
     "stack": [
       "Next.js",
@@ -231,7 +332,9 @@ export const projects: Project[] = [
         "a": "Scrolling moves the camera between planets, and clicking one starts a flight before its page opens.",
         "gain": "The visitor sets the pace",
         "cost": "3D driven by scroll needs a careful frame budget"
-      }
+      },
+      {"q": "A Moon that looks real up close", "a": "I computed the relief normals at the source's full resolution and only then averaged them down, so the surface keeps its real slopes instead of turning into a smooth billiard ball.", "gain": "Craters and terrain hold up when the camera gets close", "cost": "Heavier preprocessing of the textures"},
+      {"q": "Testing what unit tests can't see", "a": "Headless probe scripts fly the camera through a shot list and grade Earth's and Mars's terrain, so a visual regression shows up before anyone opens the site.", "gain": "3D changes ship with evidence, not just a glance", "cost": "Shot lists to maintain as scenes change"}
     ],
     "proof": [
       "The gate is private on purpose. I'm happy to walk you through it on a call.",

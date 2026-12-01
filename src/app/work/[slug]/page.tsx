@@ -49,11 +49,11 @@ async function CaseStudy({ params }: { params: Params }) {
   const p = projects[index];
   const n = projects[(index + 1) % projects.length];
   return (
-    <>
+    <div className="casepage-content" key={p.slug}>
       <World fixed={p.slug} />
       <div className="wrap"><Link className="btn back" href={`/#p-${p.slug}`}>← All work</Link></div>
       <CaseContent p={p} index={index} root={null}
         next={<Link className="nextf" href={`/work/${n.slug}`}><small>Next case</small><span>{n.name} →</span></Link>} />
-    </>
+    </div>
   );
 }

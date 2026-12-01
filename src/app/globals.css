@@ -385,9 +385,24 @@ img { max-width: 100%; }
 footer.foot { padding: 20px 0 90px; font-size: 13px; color: var(--mute); }
 @media (min-width: 1200px) { footer.foot { padding-bottom: 40px; } }
 
-/* Case study page: rises into place like a sheet when it opens */
-.casepage { animation: caseUp 560ms var(--out) both; }
-@keyframes caseUp { from { opacity: 0; transform: translateY(56px); } }
+/* Start the entrance when the case content is ready to render. */
+.casepage-content { animation: caseUp 380ms var(--out); }
+@keyframes caseUp { from { opacity: .55; transform: translateY(40px); } }
+/* Case pages have no side rail, so they use more of a wide screen */
+.casepage .wrap { width: min(1320px, 100% - 96px); }
+.casepage .chero { height: min(72vh, 680px); }
+.casepage .chero .cphones { gap: 32px; }
+.casepage .chero .cphones img { height: min(62vh, 600px); }
+.casepage .cbody { grid-template-columns: 220px minmax(0, 1fr); gap: 64px; }
+.casepage .cs .p { max-width: 72ch; }
+/* What it does */
+.feats { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+.feat { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 20px; display: grid; gap: 6px; align-content: start; transition: transform .3s var(--ease), border-color .3s; }
+.feat:hover { transform: translateY(-2px); border-color: color-mix(in srgb, var(--acc) 40%, var(--line)); }
+.feat h3 { font-family: var(--disp); font-size: 18px; font-weight: 800; letter-spacing: -.02em; line-height: 1.2; }
+.feat p { color: var(--ink2); font-size: 14.5px; line-height: 1.55; }
+.sub-p { font-size: 15px !important; margin: -6px 0 6px; }
+@media (max-width: 860px) { .casepage .wrap { width: calc(100% - 40px); } .casepage .chero { height: auto; padding: 24px 0; } .casepage .cbody { grid-template-columns: 1fr; gap: 0; } }
 .ch { display: grid; grid-template-columns: repeat(12, 1fr); gap: 20px; padding: 36px 0 10px; }
 .ch .kick { grid-column: 1 / -1; }
 .ch h1 { grid-column: 1 / 9; font-family: var(--disp); font-size: clamp(36px, 5vw, 56px); letter-spacing: -.04em; line-height: 1; font-weight: 800; }
@@ -400,7 +415,7 @@ footer.foot { padding: 20px 0 90px; font-size: 13px; color: var(--mute); }
 .chero { margin: 28px 0 48px; height: min(54vh, 460px); border-radius: 22px; display: grid; place-items: center; overflow: hidden; }
 .chero img { max-height: 86%; max-width: 86%; width: auto; height: auto; border-radius: 8px; }
 .chero .cphones { display: flex; gap: 20px; height: 88%; align-items: center; }
-.chero .cphones img { height: min(44vh, 380px); width: auto; max-width: none; border: 4px solid #0d110d; border-radius: 22px; }
+.chero .cphones img { height: min(48vh, 410px); max-height: 100%; width: auto; max-width: none; border: 4px solid #0d110d; border-radius: 22px; }
 .cbody { display: grid; grid-template-columns: 200px 1fr; gap: 48px; padding-bottom: 80px; }
 .toc { position: sticky; top: 76px; align-self: start; display: grid; gap: 2px; }
 .toc a { font-family: var(--mono); font-size: 12px; color: var(--mute); padding: 5px 0 5px 12px; border-left: 2px solid var(--line); transition: color .2s, border-color .2s; }
@@ -478,7 +493,7 @@ main:focus { outline: none; }
 @media (max-width: 560px) {
   .hero { padding-top: 96px; }
   .fchip { font-size: 12px; }
-  .chero .cphones img { height: min(38vh, 300px); }
+  .chero .cphones img { height: min(40vh, 320px, calc(100vw - 65px)); }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

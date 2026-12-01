@@ -5,7 +5,7 @@ import type { Project } from "@/data/site";
 import { prefersReducedMotion, spring } from "@/lib/kit";
 
 const pad = (n: number) => String(n + 1).padStart(2, "0");
-const TOC = [["problem", "Problem"], ["decisions", "Decision log"], ["numbers", "Numbers"], ["check", "Check it"], ["next", "What's next"]] as const;
+const TOC = [["problem", "Problem"], ["features", "What it does"], ["decisions", "Challenges"], ["numbers", "Numbers"], ["check", "Check it"], ["next", "What's next"]] as const;
 
 /** The full case study in a ledger style: problem, decision log with gains and costs, numbers, things to verify. */
 export function CaseContent({ p, index, root, next }: {
@@ -88,8 +88,17 @@ export function CaseContent({ p, index, root, next }: {
             <p className="p">{p.problem}</p>
             <p className="p" style={{ marginTop: 12 }}>{p.built}</p>
           </section>
+          {p.features && (
+            <section id={`features-${p.slug}`}>
+              <h2>What it does</h2>
+              <div className="feats">
+                {p.features.map((f) => <div className="feat" key={f.t}><h3>{f.t}</h3><p>{f.d}</p></div>)}
+              </div>
+            </section>
+          )}
           <section id={`decisions-${p.slug}`}>
-            <h2>Decision log</h2>
+            <h2>Challenges and decisions</h2>
+            <p className="p sub-p">What was hard, how I solved it, and what each choice gained and cost.</p>
             {p.decisions.map((d, k) => (
               <div className="entry" key={d.q}>
                 <span className="id">#{pad(k)}</span>
