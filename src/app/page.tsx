@@ -30,12 +30,12 @@ export default function Home() {
         <section id="top" data-w="home" className="hero wrap">
           <div className="hero-l">
             <div className="in-head">
-              <span className="eb">{profile.role} · Delhi NCR</span>
+              <span className="eb">{profile.role}</span>
               <h1>I build interfaces <br />people use <em className="nw">every day.</em></h1>
             </div>
             <div className="in-desc">
               <p>{profile.intro}</p>
-              <span className="chip"><i />Frontend at Sigma World · open to senior roles</span>
+              <span className="chip"><i />Frontend Developer at Sigma World</span>
             </div>
             <div className="row in-cta">
               <a className="btn primary" href="#work">See my work</a>
@@ -121,7 +121,7 @@ export default function Home() {
           <div className="wrap contact" data-enter>
             <span className="kick mono">Contact</span>
             <h2>Building something people rely on? Let&rsquo;s talk.</h2>
-            <p className="lead">I&rsquo;m open to senior frontend roles. Email is the quickest way to reach me.</p>
+            <p className="lead">I&rsquo;m based in Delhi NCR and open to senior frontend roles across India.</p>
             <div className="mailrow">
               <a className="mail" href={`mailto:${profile.email}`}>{profile.email}</a>
               <Suspense fallback={null}><CopyEmail email={profile.email} /></Suspense>
@@ -132,7 +132,7 @@ export default function Home() {
               <a href="/resume.pdf">Résumé ↗</a>
             </div>
           </div>
-          <footer className="foot wrap">© 2026 {profile.name} · Delhi NCR</footer>
+          <footer className="foot wrap">© 2026 {profile.name}</footer>
         </section>
       </main>
 
