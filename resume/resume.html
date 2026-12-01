@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rishabh Bandooni: Resume</title>
+<style>
+  @page { size: A4; margin: 13mm 15mm; }
+  * { box-sizing: border-box; }
+  body { font-family: "Liberation Sans", Arial, Helvetica, sans-serif; color: #1f2328; font-size: 9.6pt; line-height: 1.38; margin: 0; }
+  h1 { font-size: 21pt; letter-spacing: 0.5px; text-align: center; margin: 0; }
+  .sub { text-align: center; color: #0f766e; font-size: 11pt; margin: 2px 0 3px; }
+  .meta { text-align: center; color: #555; font-size: 8.8pt; }
+  .meta a { color: #1d4ed8; text-decoration: none; }
+  h2 { color: #0f766e; font-size: 9.8pt; text-transform: uppercase; letter-spacing: 0.4px; margin: 11px 0 5px; padding-bottom: 3px; border-bottom: 1px solid #1f2328; }
+  .role { display: flex; justify-content: space-between; align-items: baseline; margin-top: 7px; }
+  .role b { font-size: 10pt; }
+  .co { color: #0f766e; }
+  .when { color: #666; font-style: italic; font-size: 8.8pt; white-space: nowrap; padding-left: 10px; }
+  ul { margin: 2px 0 0; padding-left: 15px; }
+  li { margin: 1.5px 0; }
+  p { margin: 0; }
+  .tag { color: #555; }
+  a { color: #1d4ed8; text-decoration: none; }
+  .skills p { margin: 2px 0; }
+</style>
+</head>
+<body>
+  <h1>RISHABH BANDOONI</h1>
+  <p class="sub">Senior Frontend Engineer | React, Next.js, TypeScript, JavaScript</p>
+  <p class="meta">Delhi NCR, India &nbsp;|&nbsp; +91 9871930969 &nbsp;|&nbsp; bandooni.rishabh99@gmail.com</p>
+  <p class="meta"><a href="https://www.linkedin.com/in/rishabh-bandooni">linkedin.com/in/rishabh-bandooni</a> &nbsp;|&nbsp; <a href="https://github.com/rishabhbandooni">github.com/rishabhbandooni</a></p>
+
+  <h2>Summary</h2>
+  <p>Frontend engineer with 5+ years shipping production React, Next.js and TypeScript, from a multi-brand casino and lottery platform to Suzuki's automotive CMS and a city-guide media site. I own features end to end: real-time UIs, auth and access control, performance work measured in Core Web Vitals and Lighthouse, accessible components, and the tests that keep them working. Outside work I build and ship full products on my own, and I use multi-agent AI workflows with verification gates to move faster without lowering the bar.</p>
+
+  <h2>Experience</h2>
+  <div class="role"><span><b>Frontend Developer</b> &nbsp;|&nbsp; <span class="co">Sigma World</span></span><span class="when">Jul 2026 – Present &nbsp;|&nbsp; Noida</span></div>
+  <ul>
+    <li>Develop the player web app for iLotto, a white-label casino and lottery platform where one Next.js 16, React 19 and TypeScript codebase serves several operator brands, each deployed with its own theme, layout and features.</li>
+    <li>Delivered brand redesigns and new features through per-brand config files (validated with Zod), theme CSS variables and CSS Modules, so changes for one brand don't affect the others.</li>
+    <li>Built real-time live chat on Socket.IO with typing indicators, status updates, automatic reconnection and one message history that merges past and current conversations.</li>
+    <li>Built wallet, KYC and lottery flows (mobile-money deposits and withdrawals, document upload, number picking, results) using TypeScript types generated from the API's OpenAPI spec; added the support ticketing module with threaded replies, filters, search and server-side pagination.</li>
+    <li>Added 5 languages with next-intl, and maintain Playwright, visual-regression and Vitest suites that run in GitHub Actions on every pull request.</li>
+  </ul>
+
+  <div class="role"><span><b>Software Engineer (Frontend)</b> &nbsp;|&nbsp; <span class="co">Suzuki Digital Private Limited</span></span><span class="when">Jul 2025 – Jul 2026 &nbsp;|&nbsp; Gurugram</span></div>
+  <ul>
+    <li>Built CMS-driven features in React and Next.js for Suzuki's automotive websites: car model management, CTA and popup modules, a content scheduler, and blog, news and timeline pages.</li>
+    <li>Built lead-form validation for international sites with country-specific phone and OTP rules, consent handling and dependent dropdowns.</li>
+    <li>Fixed CMS publishing issues (image upload and cropping, bulk media uploads, alt-text validation, preview mismatches) and cut load times on media-heavy pages with lazy loading and smaller bundles; used memory profiling to fix build stability.</li>
+  </ul>
+
+  <div class="role"><span><b>Frontend Developer</b> &nbsp;|&nbsp; <span class="co">Webcubator Technologies LLP</span></span><span class="when">Mar 2024 – Jun 2025 &nbsp;|&nbsp; Remote</span></div>
+  <ul>
+    <li>Raised the mtap NFC platform to 90+ in all four Lighthouse categories using SSR, image compression, lazy loading and structured data.</li>
+    <li>Built a recruitment platform in Next.js from scratch for 3 user types, with NextAuth and JWT auth, role-based route protection, a server-rendered dashboard per role and Redux Toolkit.</li>
+    <li>Led a team of 2 frontend developers; set up code review standards, component guidelines and a Git branching workflow. Built a React admin dashboard for onboarding, leave, attendance and billing.</li>
+  </ul>
+
+  <div class="role"><span><b>Frontend Developer</b> &nbsp;|&nbsp; <span class="co">So City (So Delhi)</span></span><span class="when">Sep 2021 – Mar 2024 &nbsp;|&nbsp; Gurugram</span></div>
+  <ul>
+    <li>The only frontend engineer for 2.5 years, owning the whole React codebase behind so.city, a city-guide media site, from features to performance and bug fixes.</li>
+    <li>Rebuilt the main site with server-side rendering, a new component structure and optimised assets to improve Core Web Vitals (FCP and LCP); built an engagement dashboard the editorial team used to decide what to publish.</li>
+  </ul>
+
+  <h2>Projects</h2>
+  <div class="role"><span><b>LearnIT</b> &nbsp;<span class="tag">· Interview-prep platform</span></span><span class="when"><a href="https://learnit-nine.vercel.app">learnit-nine.vercel.app</a></span></div>
+  <ul>
+    <li>A 52-week, research-backed plan for frontend interviews with interview-grade quizzes, coding problems run against real tests in a sandboxed Web Worker, spaced re-solves and timed machine-coding rounds. Next.js 16, React 19, TypeScript, Firebase, Vercel.</li>
+    <li>Kept all lessons, tests and solutions server-only: served through an API that verifies Firebase ID tokens on every request, with ETag revalidation (304) to avoid re-sending about 226 KB; verified that the client bundle contains no answer text.</li>
+    <li>Built the curriculum with a multi-agent AI pipeline (parallel research agents, a written brief, scoped writer agents) gated by an 874-check validator that proves every solution passes its own tests before anything ships.</li>
+  </ul>
+
+  <div class="role"><span><b>PetuFit</b> &nbsp;<span class="tag">· Fitness &amp; Indian food PWA</span></span><span class="when"><a href="https://petufit-8c7da.web.app">petufit-8c7da.web.app</a></span></div>
+  <ul>
+    <li>Extended the open-source openGym workout tracker into a full fitness and nutrition PWA (React 19, Vite, Zustand, Firebase): rebuilt the home, cards and simple/detailed pages to be fully data-driven, and added notifications and health-device sync with Garmin and Google (Fitbit).</li>
+    <li>Added an AI coach on Gemini that proposes workout and food plans for the user to approve, and an AI food scanner, on top of offline search across about 1,900 Indian foods (including Hindi names).</li>
+    <li>Built on-device form checks with MediaPipe pose detection, loaded only when needed so video never leaves the phone; runs at zero monthly cost on free tiers.</li>
+  </ul>
+
+  <h2>Skills</h2>
+  <div class="skills">
+    <p><b>Languages:</b> JavaScript (ES6+), TypeScript, HTML5, CSS3</p>
+    <p><b>Frameworks and libraries:</b> React, Next.js (App Router), Redux Toolkit, Zustand, Tailwind CSS, CSS Modules, Material UI, shadcn/ui, Zod, next-intl</p>
+    <p><b>APIs, real-time and auth:</b> REST, OpenAPI, Axios, WebSockets, Socket.IO, JWT, NextAuth, Firebase Auth, RBAC</p>
+    <p><b>Testing:</b> Playwright, Vitest, Jest, React Testing Library, visual regression testing</p>
+    <p><b>Performance and quality:</b> Lighthouse, Core Web Vitals, SSR, code splitting, lazy loading, Web Workers, PWAs, accessibility (WCAG)</p>
+    <p><b>AI-assisted engineering:</b> multi-agent workflows (Claude Code, Codex), prompt engineering, LLM API integration (Gemini), verification gates (tests, types, bundle checks)</p>
+    <p><b>Tools:</b> Git, GitHub Actions, Vite, Webpack, Vercel, Firebase, AWS S3</p>
+  </div>
+
+  <h2>Education</h2>
+  <div class="role"><span><b>Master of Computer Applications (MCA)</b> · Vivekananda Institute of Professional Studies (GGSIPU), Delhi</span><span class="when">2018 – 2021</span></div>
+  <div class="role"><span><b>Bachelor of Computer Applications (BCA)</b> · Sirifort Institute of Management Studies, Delhi</span><span class="when">2015 – 2018</span></div>
+
+  <h2>Certification</h2>
+  <p><b>Full Stack Web Development</b> &nbsp;|&nbsp; 100xDevs (Harkirat Singh)</p>
+</body>
+</html>

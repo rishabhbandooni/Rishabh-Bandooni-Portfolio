@@ -1,0 +1,68 @@
+import type { Metadata, Viewport } from "next";
+import { Hanken_Grotesk, IBM_Plex_Mono } from "next/font/google";
+import Link from "next/link";
+import "./globals.css";
+import { profile } from "@/data/site";
+import { SITE_URL } from "@/lib/url";
+import { THEME_SCRIPT } from "@/lib/theme";
+import { ThemeToggle } from "@/components/ThemeToggle";
+
+const hanken = Hanken_Grotesk({ subsets: ["latin"], weight: ["500", "600", "700", "800"], variable: "--font-hanken", display: "swap" });
+const plex = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-plex", display: "swap" });
+
+const title = `${profile.name}: ${profile.role}`;
+const description = "Senior frontend engineer in Delhi NCR with 5+ years of React, Next.js and TypeScript. Case studies on PetuFit, LearnIT and Saanjali's Universe: the decisions, what they cost, and how to check them.";
+
+export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+  title: { default: title, template: `%s · ${profile.name}` },
+  description,
+  applicationName: profile.name,
+  authors: [{ name: profile.name, url: SITE_URL }],
+  creator: profile.name,
+  keywords: ["Rishabh Bandooni", "Senior Frontend Engineer", "Frontend Developer", "React", "Next.js", "TypeScript", "Delhi NCR", "Portfolio"],
+  alternates: { canonical: "/" },
+  openGraph: { type: "website", url: "/", siteName: profile.name, locale: "en_IN", title, description: "Three products, the decisions behind them, and how to check them yourself." },
+  twitter: { card: "summary_large_image", title, description: "Three products, the decisions behind them, and how to check them yourself." },
+  robots: { index: true, follow: true },
+  formatDetection: { telephone: false },
+};
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f5f6f3" },
+    { media: "(prefers-color-scheme: dark)", color: "#10120e" },
+  ],
+};
+
+// Structured data so search engines know who the site is about
+const person = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: profile.name,
+  jobTitle: profile.role,
+  url: SITE_URL,
+  email: `mailto:${profile.email}`,
+  address: { "@type": "PostalAddress", addressRegion: "Delhi NCR", addressCountry: "IN" },
+  sameAs: [profile.links.github, profile.links.linkedin],
+  knowsAbout: ["React", "Next.js", "TypeScript", "Frontend performance", "Accessibility"],
+};
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  return (
+    <html lang="en" className={`${hanken.variable} ${plex.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+      </head>
+      <body data-w="home" suppressHydrationWarning>
+        <a href="#main" className="skip">Skip to content</a>
+        <div className="corner">
+          <Link className="name" href="/#top">{profile.name}</Link>
+          <ThemeToggle />
+        </div>
+        {children}
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person).replace(/</g, "\\u003c") }} />
+      </body>
+    </html>
+  );
+}

@@ -1,0 +1,46 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { Suspense } from "react";
+import { projects } from "@/data/site";
+import { CaseContent } from "@/components/CaseContent";
+import { World } from "@/components/World";
+
+type Params = Promise<{ slug: string }>;
+
+export function generateStaticParams() {
+  return projects.map((p) => ({ slug: p.slug }));
+}
+
+export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
+  const { slug } = await params;
+  const p = projects.find((x) => x.slug === slug);
+  return p ? { title: `${p.name} case study`, description: `${p.hook} ${p.line}`, alternates: { canonical: `/work/${p.slug}` }, openGraph: { title: `${p.name} · case study`, description: p.hook, url: `/work/${p.slug}` } } : {};
+}
+
+/** The same case study as the sheet on the home page, as its own shareable page. */
+export default function CaseStudyPage({ params }: { params: Params }) {
+  return (
+    <main id="main" className="casepage">
+      <div className="wrap"><Link className="btn back" href="/#work">← All work</Link></div>
+      <Suspense fallback={null}>
+        <CaseStudy params={params} />
+      </Suspense>
+    </main>
+  );
+}
+
+async function CaseStudy({ params }: { params: Params }) {
+  const { slug } = await params;
+  const index = projects.findIndex((x) => x.slug === slug);
+  if (index === -1) notFound();
+  const p = projects[index];
+  const n = projects[(index + 1) % projects.length];
+  return (
+    <>
+      <World fixed={p.slug} />
+      <CaseContent p={p} index={index} root={null}
+        next={<Link className="nextf" href={`/work/${n.slug}`}><small>Next case</small><span>{n.name} →</span></Link>} />
+    </>
+  );
+}
