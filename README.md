@@ -82,7 +82,7 @@ The button next to my name switches the theme: **System** (the default, follows 
 - **Accessibility:**
   - Everything works with a keyboard, with visible focus rings.
   - There's a skip link, and dialogs are labelled.
-  - Esc closes sheets and popovers.
+  - Esc closes popovers.
   - Status messages are announced to screen readers.
 - **Reduced motion:** with *Reduce motion* turned on, parallax, springs and the word-by-word reveal are switched off and content simply appears.
 - **Reduced transparency:** the glass surfaces become solid.
