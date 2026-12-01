@@ -13,7 +13,7 @@ const hanken = Hanken_Grotesk({ subsets: ["latin"], variable: "--font-hanken", d
 const plex = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-plex", display: "swap", preload: false });
 
 const title = `${profile.name}: ${profile.role}`;
-const description = "Senior frontend engineer in Delhi NCR with 5+ years of React, Next.js and TypeScript. Case studies on PetuFit, LearnIT and Saanjali's Universe: the decisions, what they cost, and how to check them.";
+const description = "Senior frontend engineer with 5+ years of React, Next.js and TypeScript. Case studies on PetuFit, LearnIT and Saanjali's Universe: the decisions, what they cost, and how to check them.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   applicationName: profile.name,
   authors: [{ name: profile.name, url: SITE_URL }],
   creator: profile.name,
-  keywords: ["Rishabh Bandooni", "Senior Frontend Engineer", "Frontend Developer", "React", "Next.js", "TypeScript", "Delhi NCR", "Portfolio"],
+  keywords: ["Rishabh Bandooni", "Senior Frontend Engineer", "Frontend Developer", "React", "Next.js", "TypeScript", "Portfolio"],
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
@@ -32,8 +32,7 @@ export const metadata: Metadata = {
     title,
     description: "Three products, the decisions behind them, and how to check them yourself.",
     images: [{
-      // Serve the original card at a direct URL without a generated query string.
-      url: "/opengraph-image.png",
+      url: "/portfolio-share.png",
       type: "image/png",
       width: 1200,
       height: 630,
