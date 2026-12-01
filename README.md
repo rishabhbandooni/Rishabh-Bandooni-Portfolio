@@ -1,5 +1,7 @@
 # Rishabh Bandooni · Portfolio
 
+**Live:** https://rishabh-bandooni.vercel.app
+
 The personal site of **Rishabh Bandooni**, Senior Frontend Engineer in Delhi NCR (5+ years with React, Next.js and TypeScript).
 
 One page, designed to read like a short story: who I am, how I work, three products I built and shipped, what I'm good with, how I use AI, where I've worked, and how to reach me. Every claim on it can be checked: each case study ends with things you can verify yourself on the live product.
@@ -155,7 +157,7 @@ cp resume/Rishabh_Bandooni_Resume.pdf public/resume.pdf
 The site deploys on Vercel with no settings to change:
 - Framework: Next.js
 - Build command: `next build`
-- Environment variables: none needed. Once the custom domain is live, set `NEXT_PUBLIC_SITE_URL` (for example `https://your-domain.com`) so share cards, canonical URLs and the sitemap use it. Until then they use Vercel's production URL.
+- Environment variables: none needed. The site's address (used by share cards, canonical URLs and the sitemap) is `https://rishabh-bandooni.vercel.app`; if it ever moves to a custom domain, set `NEXT_PUBLIC_SITE_URL` to the new address.
 
 Pushing to `main` triggers a production deploy.
 
@@ -163,6 +165,7 @@ Pushing to `main` triggers a production deploy.
 
 ## Contact
 
+- Website: https://rishabh-bandooni.vercel.app
 - Email: bandooni.rishabh99@gmail.com
 - LinkedIn: https://www.linkedin.com/in/rishabh-bandooni
 - GitHub: https://github.com/rishabhbandooni
