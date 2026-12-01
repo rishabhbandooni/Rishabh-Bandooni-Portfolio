@@ -1,4 +1,4 @@
-// Theme: "system" (default), "light" or "dark". A chosen theme lives on <html data-theme> and in localStorage.
+// Theme: follows the device until the visitor picks light or dark; the choice lives on <html data-theme> and in localStorage.
 export type Theme = "system" | "light" | "dark";
 export const THEME_KEY = "theme";
 const EVENT = "themechange";
