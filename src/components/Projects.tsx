@@ -3,15 +3,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { LazyMotion, domAnimation, useScroll, useTransform, type MotionValue } from "motion/react";
 import * as m from "motion/react-m";
-import dynamic from "next/dynamic";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useRef } from "react";
 import type { Project } from "@/data/site";
-import { project as projectFlick, spring, tracker, type SpringHandle } from "@/lib/kit";
-import { mixPalette, paint, palette } from "@/lib/worlds";
-import { isDark } from "@/lib/theme";
-
-// The case study only loads when someone opens one
-const CaseContent = dynamic(() => import("./CaseContent").then((x) => x.CaseContent), { ssr: false });
 
 /** A few facts per project, shown in a strip under the screenshots. */
 const CHIPS: Record<string, React.ReactNode[]> = {
@@ -20,23 +13,19 @@ const CHIPS: Record<string, React.ReactNode[]> = {
   saanjali: [<><i />Moon built from NASA data</>, <>Real 5.145° orbital tilt</>, <>Made for one visitor</>],
 };
 
+/** The three project cards. Each opens its case study as its own page. */
 export function Projects({ projects }: { projects: Project[] }) {
-  const [open, setOpen] = useState<number | null>(null);
-  const back = useRef<HTMLElement | null>(null);
   return (
     <LazyMotion features={domAnimation} strict>
       <div className="projects">
-        {projects.map((p, i) => (
-          <Card key={p.slug} p={p} i={i} onOpen={(el) => { back.current = el; setOpen(i); }} />
-        ))}
+        {projects.map((p, i) => <Card key={p.slug} p={p} i={i} />)}
       </div>
-      <CaseSheet projects={projects} open={open} setOpen={setOpen} back={back} />
     </LazyMotion>
   );
 }
 
-function Card({ p, i, onOpen }: { p: Project; i: number; onOpen: (el: HTMLElement) => void }) {
-  const ref = useRef<HTMLButtonElement>(null);
+function Card({ p, i }: { p: Project; i: number }) {
+  const ref = useRef<HTMLAnchorElement>(null);
   // Parallax: each layer moves at its own speed while the card crosses the screen (switched off in CSS for reduced motion)
   const { scrollYProgress: through } = useScroll({ target: ref, offset: ["start end", "end start"] });
   const yA = useTransform(through, [0, 1], [34, -34]);
@@ -52,8 +41,8 @@ function Card({ p, i, onOpen }: { p: Project; i: number; onOpen: (el: HTMLElemen
 
   return (
     <div>
-      <button ref={ref} type="button" className={`wc${i % 2 ? " flip" : ""}${p.tall ? " tall" : ""}`} id={`p-${p.slug}`} data-w={p.slug}
-        onPointerMove={spot} onClick={() => onOpen(ref.current!)}>
+      <Link ref={ref} href={`/work/${p.slug}`} className={`wc${i % 2 ? " flip" : ""}${p.tall ? " tall" : ""}`} id={`p-${p.slug}`} data-w={p.slug}
+        onPointerMove={spot}>
         <span className="pic" style={{ background: p.tone }}>
           <span className="devices">
             {p.tall ? (
@@ -90,7 +79,7 @@ function Card({ p, i, onOpen }: { p: Project; i: number; onOpen: (el: HTMLElemen
             <span className="tags">{p.stack.slice(0, 4).map((s) => <span key={s}>{s}</span>)}</span>
           </span>
         </span>
-      </button>
+      </Link>
       {p.peek && (
         <a className="peek" href={p.peek.url} target="_blank" rel="noopener noreferrer">
           <span className="peek-dot" aria-hidden="true" />Locked to one visitor, but the solar system is public: <b>explore it ↗</b>
@@ -102,105 +91,4 @@ function Card({ p, i, onOpen }: { p: Project; i: number; onOpen: (el: HTMLElemen
 
 function Layer({ y, children, style }: { y: MotionValue<number>; children: React.ReactNode; style?: React.CSSProperties }) {
   return <m.span className="lay" style={{ y, display: "block", ...style }}>{children}</m.span>;
-}
-
-/** The case study rises from the bottom on a spring; drag the handle down (or flick) to send it back. */
-function CaseSheet({ projects, open, setOpen, back }: {
-  projects: Project[]; open: number | null; setOpen: (i: number | null) => void; back: React.RefObject<HTMLElement | null>;
-}) {
-  const sheet = useRef<HTMLDivElement>(null);
-  const prog = useRef<HTMLSpanElement>(null);
-  const closeBtn = useRef<HTMLButtonElement>(null);
-  const st = useRef({ y: 1, anim: null as SpringHandle | null });
-  const [shown, setShown] = useState<number | null>(null);
-  const [rootEl, setRootEl] = useState<HTMLElement | null>(null);
-  // What's on the sheet: follows `open`, and stays put while the sheet slides away
-  if (open !== null && open !== shown) setShown(open);
-
-  const setY = useCallback((v: number) => {
-    st.current.y = v;
-    const el = sheet.current;
-    if (!el) return;
-    el.style.transform = `translateY(${v * 100}%)`;
-    el.style.borderRadius = v > 0.002 ? "28px 28px 0 0" : "0";
-  }, []);
-
-  const close = useCallback((velocity = 0) => {
-    const s = st.current;
-    s.anim?.stop();
-    document.body.style.overflow = "";
-    s.anim = spring({ from: s.y, to: 1, velocity, response: 0.42, eps: 0.001, onUpdate: setY, onDone: () => {
-      if (sheet.current) sheet.current.style.visibility = "hidden";
-      setShown(null);
-      back.current?.focus({ preventScroll: true });
-    } });
-    setOpen(null);
-  }, [back, setOpen, setY]);
-
-  // Open (or swap to another case while open)
-  useEffect(() => {
-    if (open === null) return;
-    const el = sheet.current!, s = st.current;
-    const dark = isDark();
-    const pal = palette(projects[open].slug, dark);
-    paint(el, mixPalette(pal, pal, 0)); // the sheet wears the project's colours; the page behind stays as it is
-    el.scrollTop = 0;
-    if (s.y < 1) return;
-    el.style.visibility = "visible";
-    document.body.style.overflow = "hidden";
-    s.anim?.stop();
-    s.anim = spring({ from: s.y, to: 0, response: 0.5, eps: 0.001, onUpdate: setY });
-    requestAnimationFrame(() => closeBtn.current?.focus({ preventScroll: true }));
-  }, [open, projects, setY]);
-
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape" && st.current.y < 1) close(); };
-    addEventListener("keydown", onKey);
-    return () => removeEventListener("keydown", onKey);
-  }, [close]);
-
-  // Drag the handle: follows the finger, and the release velocity decides
-  const drag = useRef({ y0: null as number | null, vt: tracker() });
-  const onDown = (e: React.PointerEvent<HTMLSpanElement>) => {
-    st.current.anim?.stop();
-    e.currentTarget.setPointerCapture(e.pointerId);
-    drag.current.y0 = e.clientY - st.current.y * innerHeight;
-    drag.current.vt.reset();
-  };
-  const onMove = (e: React.PointerEvent) => {
-    const d = drag.current;
-    if (d.y0 === null) return;
-    d.vt.add(e.clientY);
-    setY(Math.max(0, (e.clientY - d.y0) / innerHeight));
-  };
-  const onUp = () => {
-    const d = drag.current;
-    if (d.y0 === null) return;
-    d.y0 = null;
-    const v = d.vt.velocity() / innerHeight;
-    if (st.current.y + projectFlick(v * innerHeight, 0.99) / innerHeight > 0.3) close(v);
-    else st.current.anim = spring({ from: st.current.y, to: 0, velocity: v, response: 0.4, damping: 0.85, eps: 0.001, onUpdate: setY });
-  };
-
-  const p = shown === null ? null : projects[shown];
-  const n = shown === null ? 0 : (shown + 1) % projects.length;
-  return (
-    <div className="case" ref={(el) => { sheet.current = el; if (el !== rootEl) setRootEl(el); }} role="dialog" aria-modal="true"
-      aria-labelledby={p ? `title-${p.slug}` : undefined} aria-hidden={p ? undefined : true}
-      onScroll={(e) => { const t = e.currentTarget; if (prog.current) prog.current.style.transform = `scaleX(${t.scrollTop / (t.scrollHeight - t.clientHeight || 1)})`; }}>
-      <div className="cbar">
-        <span className="mono" style={{ color: "var(--mute)" }}>{shown === null ? "" : `0${shown + 1} / 0${projects.length} · Case file`}</span>
-        <span className="handle" aria-hidden="true" onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp} />
-        <span className="acts">
-          {p && <Link className="btn x" href={`/work/${p.slug}`} prefetch={false}>Own page ↗</Link>}
-          <button type="button" className="btn x" ref={closeBtn} onClick={() => close()}>Close</button>
-        </span>
-        <span className="cprog" ref={prog} />
-      </div>
-      {p && (
-        <CaseContent key={p.slug} p={p} index={shown!} root={rootEl}
-          next={<button type="button" className="nextf" onClick={() => setOpen(n)}><small>Next case</small><span>{projects[n].name} →</span></button>} />
-      )}
-    </div>
-  );
 }

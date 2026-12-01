@@ -14,7 +14,7 @@ One page, designed to read like a short story: who I am, how I work, three produ
 | --- | --- |
 | **Intro** | The headline on the left and a live terminal on the right (stacked on phones). The terminal introduces me with `whoami`, then visitors can type or tap commands: `work` (and it scrolls to the projects), `stack`, `contact`, `resume`, `help`, `clear`, with ↑/↓ history. Headline, description and buttons fade in once, one after another. |
 | **Work** | PetuFit, LearnIT and Saanjali's Universe. Large, slightly angled phone and browser shots with scroll parallax, a strip of key facts under each, and the numbers that matter. |
-| **Case studies** | Tap a project and its case study rises from the bottom as a sheet. You can drag it down to close, or flick it. Each one has the problem, a decision log (what each choice gained and what it cost), the numbers, a "check it yourself" list and what's next. Each also has its own page at `/work/<slug>`. |
+| **Case studies** | Tap a project and its case study opens as its own page, rising into place with a short slide-up. Each has the problem, a decision log (what each choice gained and what it cost), the numbers, a "check it yourself" list and what's next. Every case study has a shareable address at `/work/<slug>`; "All work" returns to the same project card. |
 | **How I work** | The line *"I care about the parts users never see but always feel"* lights up word by word as it comes into view. Beside it, three senior-level stories drawn as blueprints that sketch themselves: several brands flowing through validated config into one codebase, a pull request passing Vitest, end-to-end and visual checks before merge, and four Lighthouse scores filling to 90+. Pick a story with the tabs or the arrow keys. |
 | **Experience** | Sigma World, Suzuki Digital, Webcubator and So City on a timeline whose line draws itself as you read. |
 | **AI** | *Agents draft. Tests decide. I ship.* What I own (architecture and boundaries, security, the spec, review and the final call) set apart from where AI helps (drafts against my spec, research, scaffolding, a second opinion). Below it, AI features I built into products with their guardrails: PetuFit's coach runs server-side with validated answers and daily caps, LearnIT's hints time out and fall back to hand-written ones, and its curriculum went live only after 874 checks. |
@@ -64,7 +64,7 @@ The button next to my name switches the theme: **System** (the default, follows 
 - **Next.js 16** (App Router, Cache Components). Every page is prerendered as static HTML.
 - **React 19** and **TypeScript** (strict).
 - **Motion** (the library behind Framer Motion) for scroll-linked parallax, entrances and the timeline.
-- **Hand-written springs** (`src/lib/kit.ts`) for the swipe-up sheet, the rail and the skill cards. They use Apple-style response and damping, momentum projection and rubber-banding, and every animation can be interrupted mid-flight.
+- **Hand-written springs** (`src/lib/kit.ts`) for the rail and the skill cards. They use Apple-style response and damping, momentum projection and rubber-banding, and every animation can be interrupted mid-flight.
 - **`next/image`** for responsive, optimised screenshots.
 - **`next/font`**: Hanken Grotesk for headings, IBM Plex Mono for labels, the system font for reading.
 - **Plain CSS** in one stylesheet (`src/app/globals.css`), organised by section.
@@ -108,8 +108,8 @@ src/
     Craft.tsx             "How I work": lit sentence and the self-drawing blueprints
     Header.tsx            name, RB monogram and theme switch
     BackToTop.tsx         back-to-top button near the end of the page
-    Projects.tsx          project cards, parallax, swipe-up case sheet
-    CaseContent.tsx       the case study itself (used by the sheet and the page)
+    Projects.tsx          project cards with parallax; each links to its case study
+    CaseContent.tsx       the case study itself
     Skills.tsx            sticky-note skills with the "where I used it" card
     Lanes.tsx             the agents diagram in the AI section
     Timeline.tsx          experience timeline

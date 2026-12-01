@@ -35,7 +35,6 @@ export async function generateMetadata({ params }: { params: Params }, parent: R
 export default function CaseStudyPage({ params }: { params: Params }) {
   return (
     <main id="main" className="casepage" tabIndex={-1}>
-      <div className="wrap"><Link className="btn back" href="/#work">← All work</Link></div>
       <Suspense fallback={null}>
         <CaseStudy params={params} />
       </Suspense>
@@ -52,6 +51,7 @@ async function CaseStudy({ params }: { params: Params }) {
   return (
     <>
       <World fixed={p.slug} />
+      <div className="wrap"><Link className="btn back" href={`/#p-${p.slug}`}>← All work</Link></div>
       <CaseContent p={p} index={index} root={null}
         next={<Link className="nextf" href={`/work/${n.slug}`}><small>Next case</small><span>{n.name} →</span></Link>} />
     </>

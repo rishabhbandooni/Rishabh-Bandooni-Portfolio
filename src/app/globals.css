@@ -21,7 +21,7 @@ body { --bg: #f5f6f3; --ink: #1d2118; --card: #fff; --acc: #4c5b1d; }
   :root:not([data-theme="light"]) body { --bg: #14170f; --ink: #eceee4; --card: #1f2318; --acc: #cfe27a; }
 }
 
-body, .case {
+body {
   --ink2: color-mix(in srgb, var(--ink) 74%, var(--bg));
   --mute: color-mix(in srgb, var(--ink) 64%, var(--bg));
   --line: color-mix(in srgb, var(--ink) 12%, var(--bg));
@@ -385,14 +385,9 @@ img { max-width: 100%; }
 footer.foot { padding: 20px 0 90px; font-size: 13px; color: var(--mute); }
 @media (min-width: 1200px) { footer.foot { padding-bottom: 40px; } }
 
-/* Case sheet: rises from the bottom, sinks back; ledger-style content */
-.case { position: fixed; inset: 0; z-index: 50; background: var(--bg); overflow: auto; overscroll-behavior: contain; transform: translateY(100%); visibility: hidden; border-radius: 28px 28px 0 0; box-shadow: 0 -20px 60px rgba(0, 0, 0, .25); }
-.cbar { position: sticky; top: 0; z-index: 3; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 10px 18px; background: color-mix(in srgb, var(--bg) 86%, transparent); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
-.cbar .handle { width: 44px; height: 5px; border-radius: 9px; background: var(--line); justify-self: center; cursor: grab; touch-action: none; padding: 8px 0; background-clip: content-box; box-sizing: content-box; }
-.cbar .acts { grid-column: 3; justify-self: end; display: flex; gap: 8px; align-items: center; }
-.cbar .x { min-height: 36px; padding: 0 14px; white-space: nowrap; font-size: 14px; }
-@media (max-width: 560px) { .cbar { padding: 16px 12px 10px; } .cbar > .mono { visibility: hidden; } .cbar .x { padding: 0 12px; } .cbar .handle { position: absolute; left: 50%; top: 0; translate: -50% 0; } }
-.cprog { position: absolute; left: 0; bottom: 0; height: 2px; width: 100%; background: var(--acc); transform-origin: left; transform: scaleX(0); }
+/* Case study page: rises into place like a sheet when it opens */
+.casepage { animation: caseUp 560ms var(--out) both; }
+@keyframes caseUp { from { opacity: 0; transform: translateY(56px); } }
 .ch { display: grid; grid-template-columns: repeat(12, 1fr); gap: 20px; padding: 36px 0 10px; }
 .ch .kick { grid-column: 1 / -1; }
 .ch h1 { grid-column: 1 / 9; font-family: var(--disp); font-size: clamp(36px, 5vw, 56px); letter-spacing: -.04em; line-height: 1; font-weight: 800; }
