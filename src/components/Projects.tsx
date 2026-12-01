@@ -58,7 +58,7 @@ function Card({ p, i, onOpen }: { p: Project; i: number; onOpen: (el: HTMLElemen
 
   return (
     <m.div style={{ opacity, scale, y: lift }}>
-      <button ref={ref} type="button" className={`wc${i % 2 ? " flip" : ""}`} id={`p-${p.slug}`} data-w={p.slug}
+      <button ref={ref} type="button" className={`wc${i % 2 ? " flip" : ""}${p.tall ? " tall" : ""}`} id={`p-${p.slug}`} data-w={p.slug}
         onPointerMove={spot} onClick={() => onOpen(ref.current!)}>
         <span className="pic" style={{ background: p.tone }}>
           <span className="devices">
