@@ -302,9 +302,11 @@ img { max-width: 100%; }
 .lanes .node.me { background: var(--ink); color: var(--bg); }
 .lane { position: relative; height: 28px; display: flex; align-items: center; }
 .lane::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 1px dashed var(--line); }
-.lane i { position: absolute; left: 0; top: calc(50% - 4px); width: 8px; height: 8px; border-radius: 50%; background: var(--acc); opacity: 0; }
-.lanes.in .lane i { animation: travel 1.6s cubic-bezier(.5, 0, .3, 1) forwards; }
-@keyframes travel { 0% { left: 0; opacity: 0; } 10% { opacity: 1; } 90% { opacity: 1; } 100% { left: calc(100% - 8px); opacity: 0; } }
+.lane i { position: absolute; inset: 0; opacity: 0; pointer-events: none; will-change: transform, opacity; }
+.lane i::after { content: ""; position: absolute; left: 0; top: calc(50% - 4px); width: 8px; height: 8px; border-radius: 50%; background: var(--acc); box-shadow: 0 0 0 4px color-mix(in srgb, var(--acc) 22%, transparent); }
+/* the dot rides a full-width layer that slides with transform only, so the browser never recalculates layout */
+.lanes.in .lane i { animation: travel 3s cubic-bezier(.45, 0, .25, 1) forwards; }
+@keyframes travel { 0% { transform: translateX(0); opacity: 0; } 8% { opacity: 1; } 92% { opacity: 1; } 100% { transform: translateX(calc(100% - 8px)); opacity: 0; } }
 .lane b { position: relative; margin: 0 auto; background: var(--card); padding: 0 8px; font-weight: 500; }
 .stat { margin-top: 16px; border-radius: 20px; padding: 22px; background: var(--sel); }
 .stat b { display: block; font-family: var(--disp); font-size: 40px; font-weight: 800; letter-spacing: -.04em; line-height: 1; color: var(--acc); }
