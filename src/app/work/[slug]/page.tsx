@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, ResolvingMetadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
@@ -12,10 +12,23 @@ export function generateStaticParams() {
   return projects.map((p) => ({ slug: p.slug }));
 }
 
-export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
+export async function generateMetadata({ params }: { params: Params }, parent: ResolvingMetadata): Promise<Metadata> {
   const { slug } = await params;
   const p = projects.find((x) => x.slug === slug);
-  return p ? { title: `${p.name} case study`, description: `${p.hook} ${p.line}`, alternates: { canonical: `/work/${p.slug}` }, openGraph: { title: `${p.name} · case study`, description: p.hook, url: `/work/${p.slug}` } } : {};
+  if (!p) return {};
+
+  const path = `/work/${p.slug}`;
+  return {
+    title: `${p.name} case study`,
+    description: `${p.hook} ${p.line}`,
+    alternates: { canonical: path },
+    openGraph: {
+      title: `${p.name} · case study`,
+      description: p.hook,
+      url: path,
+      images: (await parent).openGraph?.images,
+    },
+  };
 }
 
 /** The same case study as the sheet on the home page, as its own shareable page. */

@@ -71,7 +71,7 @@ The button next to my name switches the theme: **System** (the default, follows 
 ### Sharing and search
 
 - **Favicon and app icons:** an "RB" monogram (`favicon.ico`, `icon.png`, `apple-icon.png`) and a web app manifest.
-- **Share cards:** a 1200×630 Open Graph and Twitter image (`opengraph-image.png`, `twitter-image.png`) with alt text, so links look good on LinkedIn, X, WhatsApp and Slack.
+- **Share cards:** a 1200×630 Open Graph image at `public/opengraph-image.png` and a Twitter image at `src/app/twitter-image.png`, both with alt text.
 - **Search:** canonical URLs, `robots.txt`, `sitemap.xml`, and structured data (`Person`) describing who the site is about.
 - **Lighthouse (production build):** 100 for Accessibility, Best Practices and SEO on mobile and desktop, and 100 for Performance on desktop.
 
@@ -94,7 +94,7 @@ The button next to my name switches the theme: **System** (the default, follows 
 src/
   app/
     layout.tsx            fonts, metadata, theme script, name and theme switch
-    opengraph-image.png   share card (also twitter-image.png), with alt text
+    twitter-image.png     Twitter share card, with alt text
     icon.png, apple-icon.png, favicon.ico, manifest.ts, robots.ts, sitemap.ts
     page.tsx              the one-page site, section by section
     work/[slug]/page.tsx  each case study as its own page
@@ -122,6 +122,7 @@ src/
     theme.ts              theme storage and the pre-paint script
     url.ts                the site's public address
 public/
+  opengraph-image.png     Open Graph share card
   work/                   project screenshots
   resume.pdf              the résumé linked from the site
 resume/

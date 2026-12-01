@@ -24,7 +24,22 @@ export const metadata: Metadata = {
   creator: profile.name,
   keywords: ["Rishabh Bandooni", "Senior Frontend Engineer", "Frontend Developer", "React", "Next.js", "TypeScript", "Delhi NCR", "Portfolio"],
   alternates: { canonical: "/" },
-  openGraph: { type: "website", url: "/", siteName: profile.name, locale: "en_IN", title, description: "Three products, the decisions behind them, and how to check them yourself." },
+  openGraph: {
+    type: "website",
+    url: "/",
+    siteName: profile.name,
+    locale: "en_IN",
+    title,
+    description: "Three products, the decisions behind them, and how to check them yourself.",
+    images: [{
+      // Serve the original card at a direct URL without a generated query string.
+      url: "/opengraph-image.png",
+      type: "image/png",
+      width: 1200,
+      height: 630,
+      alt: "Rishabh Bandooni, Senior Frontend Engineer: I build interfaces people use every day. Screenshots of PetuFit and LearnIT.",
+    }],
+  },
   twitter: { card: "summary_large_image", title, description: "Three products, the decisions behind them, and how to check them yourself." },
   robots: { index: true, follow: true },
   formatDetection: { telephone: false },
