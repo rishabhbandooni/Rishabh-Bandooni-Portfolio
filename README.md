@@ -12,7 +12,7 @@ One page, designed to read like a short story: who I am, how I work, three produ
 
 | Section | What it does |
 | --- | --- |
-| **Intro** | A clean hero with my role, a short intro, and buttons to the work and the resume. Headline, description and buttons fade in once, one after another. |
+| **Intro** | The headline on the left and a live terminal on the right (stacked on phones). The terminal introduces me with `whoami`, then visitors can type or tap commands: `work` (and it scrolls to the projects), `stack`, `contact`, `resume`, `help`, `clear`, with ↑/↓ history. Headline, description and buttons fade in once, one after another. |
 | **Work** | PetuFit, LearnIT and Saanjali's Universe. Large, slightly angled phone and browser shots with scroll parallax, a strip of key facts under each, and the numbers that matter. |
 | **Case studies** | Tap a project and its case study rises from the bottom as a sheet. You can drag it down to close, or flick it. Each one has the problem, a decision log (what each choice gained and what it cost), the numbers, a "check it yourself" list and what's next. Each also has its own page at `/work/<slug>`. |
 | **How I work** | The line *"I care about the parts users never see but always feel"* lights up word by word as it comes into view. Beside it, three senior-level stories drawn as blueprints that sketch themselves: several brands flowing through validated config into one codebase, a pull request passing Vitest, end-to-end and visual checks before merge, and four Lighthouse scores filling to 90+. Pick a story with the tabs or the arrow keys. |
@@ -103,6 +103,7 @@ src/
     Rail.tsx              reading rail (desktop) and dock (mobile)
     World.tsx             blends the page colours by scroll position
     ThemeToggle.tsx       System / Light / Dark switch
+    Shell.tsx             the live terminal in the hero
     Craft.tsx             "How I work": lit sentence and the self-drawing blueprints
     Header.tsx            name, RB monogram and theme switch
     BackToTop.tsx         back-to-top button near the end of the page

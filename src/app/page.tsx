@@ -5,6 +5,7 @@ import { CopyEmail } from "@/components/CopyEmail";
 import { Lanes } from "@/components/Lanes";
 import { Projects } from "@/components/Projects";
 import { Rail, type Section } from "@/components/Rail";
+import { Shell } from "@/components/Shell";
 import { Reveal } from "@/components/Reveal";
 import { Skills } from "@/components/Skills";
 import { Timeline } from "@/components/Timeline";
@@ -27,17 +28,22 @@ export default function Home() {
 
       <main id="main" tabIndex={-1}>
         <section id="top" data-w="home" className="hero wrap">
-          <div className="in-head">
-            <span className="eb">{profile.role} · Delhi NCR</span>
-            <h1>I build interfaces <br />people use <em>every day.</em></h1>
+          <div className="hero-l">
+            <div className="in-head">
+              <span className="eb">{profile.role} · Delhi NCR</span>
+              <h1>I build interfaces <br />people use <em className="nw">every day.</em></h1>
+            </div>
+            <div className="in-desc">
+              <p>{profile.intro}</p>
+              <span className="chip"><i />Frontend at Sigma World · open to senior roles</span>
+            </div>
+            <div className="row in-cta">
+              <a className="btn primary" href="#work">See my work</a>
+              <a className="btn" href="/resume.pdf">Resume</a>
+            </div>
           </div>
-          <div className="in-desc">
-            <p>{profile.intro}</p>
-            <span className="chip"><i />Frontend at Sigma World · open to senior roles</span>
-          </div>
-          <div className="row in-cta">
-            <a className="btn primary" href="#work">See my work</a>
-            <a className="btn" href="/resume.pdf">Resume</a>
+          <div className="in-term">
+            <Suspense fallback={null}><Shell /></Suspense>
           </div>
         </section>
 
