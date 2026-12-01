@@ -55,6 +55,7 @@ The button next to my name switches the theme: **System** (the default, follows 
 **Saanjali's Universe**, a 3D birthday gift (Next.js, React Three Fiber, WebGL)
 - A solar system you scroll through, where each planet opens a room.
 - The Moon is built from NASA's Lunar Reconnaissance Orbiter data, with its real size ratio, orbit shape and 5.145° orbital tilt. Its phases and earthshine come from the lighting instead of being animated.
+- The site is private (made for one person, behind a gate), but the solar system itself is public to explore: https://saanjalis-lil-world.vercel.app/universe
 
 ---
 

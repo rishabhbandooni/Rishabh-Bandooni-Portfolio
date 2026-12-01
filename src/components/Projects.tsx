@@ -91,6 +91,11 @@ function Card({ p, i, onOpen }: { p: Project; i: number; onOpen: (el: HTMLElemen
           </span>
         </span>
       </button>
+      {p.peek && (
+        <a className="peek" href={p.peek.url} target="_blank" rel="noopener noreferrer">
+          <span className="peek-dot" aria-hidden="true" />Locked to one visitor, but the solar system is public: <b>explore it ↗</b>
+        </a>
+      )}
     </div>
   );
 }

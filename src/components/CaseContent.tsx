@@ -66,7 +66,8 @@ export function CaseContent({ p, index, root, next }: {
         <p className="lede">{p.line}</p>
         <dl>
           <div><dt>Role</dt><dd>{p.role}</dd></div>
-          <div><dt>Live</dt><dd><a href={p.url} target="_blank" rel="noopener noreferrer">{p.host} ↗</a></dd></div>
+          <div><dt>Live</dt><dd><a href={p.url} target="_blank" rel="noopener noreferrer">{p.host} ↗</a>{p.peek && <span className="dd-note"> · private, behind a gate</span>}</dd></div>
+          {p.peek && <div><dt>Public preview</dt><dd><a href={p.peek.url} target="_blank" rel="noopener noreferrer">{p.peek.host} ↗</a><span className="dd-note"> · the solar system, open to everyone</span></dd></div>}
           <div><dt>Stack</dt><dd>{p.stack.join(", ")}</dd></div>
         </dl>
       </header>

@@ -262,6 +262,14 @@ img { max-width: 100%; }
 .facts .fact span { color: var(--ink2); font-size: 14px; }
 .wc .go { font-size: 14px; font-weight: 650; color: var(--acc); }
 .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+/* A public way in when the live site is private */
+.peek { display: flex; align-items: center; gap: 10px; width: fit-content; max-width: 100%; margin: 12px 0 0 6px; padding: 8px 14px; border-radius: 999px; font-size: 13.5px; color: var(--ink2);
+  background: color-mix(in srgb, var(--card) 70%, transparent); border: 1px solid var(--line); transition: border-color .2s, transform .2s var(--ease); }
+.peek:hover { border-color: var(--acc); transform: translateY(-1px); }
+.peek b { color: var(--acc); font-weight: 650; white-space: nowrap; }
+.peek-dot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--acc); box-shadow: 0 0 0 4px color-mix(in srgb, var(--acc) 22%, transparent); }
+.dd-note { color: var(--mute); }
+@media (max-width: 560px) { .peek { border-radius: 16px; margin-left: 0; } }
 .tags span { font-size: 12px; padding: 3px 9px; border-radius: 999px; background: var(--bg); color: var(--ink2); font-family: var(--mono); }
 
 /* Skills as notes, with a where-used popover */

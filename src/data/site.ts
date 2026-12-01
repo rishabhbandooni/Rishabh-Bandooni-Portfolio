@@ -5,7 +5,9 @@ export type Decision = { q: string; a: string; gain: string; cost: string };
 export type Stat = { v: string; l: string };
 export type Project = {
   slug: string; name: string; kind: string; hook: string; year: string; url: string; host: string; tone: string;
-  imgs: Shot[]; tall?: boolean; line: string; built: string; role: string; stack: string[]; problem: string;
+  imgs: Shot[]; tall?: boolean;
+  /** A public page to explore when the live site itself is private. */
+  peek?: { url: string; host: string }; line: string; built: string; role: string; stack: string[]; problem: string;
   decisions: Decision[]; proof: string[]; numbers: Stat[]; next: string;
 };
 export type Job = { company: string; role: string; dates: string; from: number; place: string; line: string; points: string[] };
@@ -190,6 +192,7 @@ export const projects: Project[] = [
     "year": "2026",
     "url": "https://saanjalis-lil-world.vercel.app",
     "host": "saanjalis-lil-world.vercel.app",
+    "peek": { "url": "https://saanjalis-lil-world.vercel.app/universe", "host": "saanjalis-lil-world.vercel.app/universe" },
     "tone": "#16141c",
     "imgs": [
       {
@@ -231,7 +234,8 @@ export const projects: Project[] = [
       }
     ],
     "proof": [
-      "The gate is private on purpose. I'm happy to walk you through it on a call."
+      "The gate is private on purpose. I'm happy to walk you through it on a call.",
+      "Open the public universe and scroll: you fly from planet to planet. Hover one to see it come alive, and find the Moon."
     ],
     "numbers": [
       {
