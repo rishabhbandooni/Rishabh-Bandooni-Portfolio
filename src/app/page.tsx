@@ -32,16 +32,14 @@ export default function Home() {
         <section id="top" data-w="home" className="hero wrap">
           <div className="hero-l">
             <div className="in-head">
-              <span className="eb">{profile.role}</span>
               <h1>I build interfaces <br />people use <em className="nw">every day.</em></h1>
             </div>
             <div className="in-desc">
               <p>{profile.intro.split("Frontend is more than layout to me.")[0]}<strong className="hi">Frontend is more than layout to me.</strong>{profile.intro.split("Frontend is more than layout to me.")[1]}</p>
-              <span className="chip"><i />Frontend Developer at Sigma World</span>
+              <span className="chip"><i />Senior Frontend Developer at Sigma World</span>
             </div>
             <div className="row in-cta">
-              <a className="btn primary" href="#work">See my work</a>
-              <a className="btn" href="/resume.pdf">Resume</a>
+              <a className="btn accent" href="/resume.pdf">Resume</a>
               <TermToggle />
             </div>
           </div>

@@ -135,7 +135,7 @@ img { max-width: 100%; }
 .js .hero .in-cta { animation: fadein 400ms var(--out) 300ms both; }
 /* starts at 1% rather than 0 so the browser counts the headline as painted right away (looks identical) */
 @keyframes rise16 { from { opacity: .01; transform: translateY(16px); } }
-@keyframes rise8 { from { opacity: 0; transform: translateY(8px); } }
+@keyframes rise8 { from { opacity: .01; transform: translateY(8px); } }
 @keyframes fadein { from { opacity: 0; } }
 .chip { display: inline-flex; align-items: center; gap: 8px; width: fit-content; padding: 6px 12px; border-radius: 999px; background: var(--sel); color: var(--acc); font-size: 13px; font-weight: 600; }
 .chip i { width: 7px; height: 7px; border-radius: 50%; background: currentColor; animation: ping 2.6s ease-out infinite; }
@@ -144,6 +144,7 @@ img { max-width: 100%; }
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); font-size: 15px; font-weight: 550; cursor: pointer; transition: transform .12s ease; }
 .btn:active { transform: scale(.97); }
 .btn.primary { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.btn.accent { background: var(--acc); color: var(--bg); border-color: var(--acc); }
 
 /* Craft: the sentence lights up, then three small proofs */
 .craft-in { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 56px; align-items: center; padding: 120px 0; }
