@@ -1,5 +1,5 @@
 "use client";
-import Image from "next/image";
+import { Gallery } from "./Gallery";
 import { useEffect, useRef, useState } from "react";
 import type { Project } from "@/data/site";
 import { prefersReducedMotion, spring } from "@/lib/kit";
@@ -16,7 +16,6 @@ export function CaseContent({ p, index, root, next }: {
   next: React.ReactNode;
 }) {
   const body = useRef<HTMLDivElement>(null);
-  const eager = root === null; // on its own page the screenshot is the main thing on screen
   const [on, setOn] = useState<string>("problem");
   const [ticked, setTicked] = useState<boolean[]>(() => p.proof.map(() => false));
   const [prevSlug, setPrevSlug] = useState(p.slug);
@@ -71,12 +70,8 @@ export function CaseContent({ p, index, root, next }: {
           <div><dt>Stack</dt><dd>{p.stack.join(", ")}</dd></div>
         </dl>
       </header>
-      <div className="chero" style={{ background: p.tone }}>
-        {p.tall ? (
-          <div className="cphones">{p.imgs.map((s) => <Image key={s.src} src={s.src} width={s.w} height={s.h} alt={s.alt} sizes="200px" loading={eager ? "eager" : "lazy"} fetchPriority={eager ? "high" : "auto"} />)}</div>
-        ) : (
-          <Image src={p.imgs[0].src} width={p.imgs[0].w} height={p.imgs[0].h} alt={p.imgs[0].alt} sizes="(max-width: 860px) 90vw, 900px" loading={eager ? "eager" : "lazy"} fetchPriority={eager ? "high" : "auto"} />
-        )}
+      <div className="chero">
+        <Gallery p={p} />
       </div>
       <div className="cbody">
         <nav className="toc" aria-label="On this page">

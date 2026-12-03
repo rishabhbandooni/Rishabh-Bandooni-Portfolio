@@ -15,7 +15,7 @@ export function World({ fixed }: { fixed?: string }) {
     const body = document.body;
 
     if (fixed) {
-      const run = () => { const p = palette(fixed, isDark()); paint(body, mixPalette(p, p, 0)); };
+      const run = () => { const p = palette("home", isDark()); paint(body, mixPalette(p, p, 0)); };
       run();
       const off = onThemeChange(run);
       return () => { off(); ["--bg", "--ink", "--card", "--acc"].forEach((k) => body.style.removeProperty(k)); };

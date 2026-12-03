@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { CraftItem } from "@/data/site";
 
-const PHRASES = ["how fast it loads", "state that never lies", "still work with a keyboard"];
+const PHRASES = ["fast load times", "reliable state management", "accessible interfaces"];
 
 /** The belief, lit word by word as it comes into view, beside three senior-level stories drawn as blueprints. */
 export function Craft({ belief, items }: { belief: string; items: CraftItem[] }) {

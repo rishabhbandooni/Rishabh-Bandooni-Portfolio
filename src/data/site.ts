@@ -1,6 +1,6 @@
 // Everything the site says, in one place. Facts come from the résumé and the real project repos.
 
-export type Shot = { src: string; w: number; h: number; alt: string };
+export type Shot = { src: string; w: number; h: number; alt: string; label?: string };
 export type Decision = { q: string; a: string; gain: string; cost: string };
 export type Stat = { v: string; l: string };
 export type Project = {
@@ -29,7 +29,7 @@ export const profile = {
   "headline": "I build interfaces people use every day, and the apps I wish already existed.",
   "intro": "I've been a frontend developer for 5+ years, on a car brand's site, a city guide, a hiring platform and a multi-brand app. Frontend is more than layout to me. I care how a product feels to use, from how fast it responds to how it moves.",
   "now": "Frontend at Sigma World",
-  "belief": "I care about the parts users never see but always feel: how fast it loads, state that never lies, and interfaces that still work with a keyboard."
+  "belief": "I care about the details users may never notice but always feel, from fast load times and reliable state management to accessible interfaces."
 };
 
 export const projects: Project[] = [
@@ -43,22 +43,45 @@ export const projects: Project[] = [
     "tone": "#1f2a1f",
     "imgs": [
       {
-        "src": "/work/petufit-today.webp",
+        "src": "/work/petufit/01-today.webp",
         "w": 828,
-        "h": 1740,
-        "alt": "PetuFit home screen: Ready to train, last night’s sleep and HRV from Garmin, and today’s workout"
+        "h": 1795,
+        "label": "Today",
+        "alt": "PetuFit home: a rest-day call from last night's sleep and HRV, and a 10-minute mobility session to start"
       },
       {
-        "src": "/work/petufit-workout.webp",
+        "src": "/work/petufit/02-plan.webp",
         "w": 828,
-        "h": 1740,
-        "alt": "A logged PetuFit workout with heart rate, calories and every exercise’s sets"
+        "h": 1795,
+        "label": "Plan",
+        "alt": "PetuFit plan: saved routines such as Upper A: Chest + Back and Lower A: Hinge + Hamstrings, in folders"
+      },
+      {
+        "src": "/work/petufit/03-feed.webp",
+        "w": 828,
+        "h": 1795,
+        "label": "Feed",
+        "alt": "PetuFit feed: this week's protein challenge, a strength session from Garmin, and a logged workout to share"
+      },
+      {
+        "src": "/work/petufit/04-ustaad.webp",
+        "w": 828,
+        "h": 1795,
+        "label": "Ustaad",
+        "alt": "Ustaad, the PetuFit coach: this week's training and food check-in, and plans to review"
+      },
+      {
+        "src": "/work/petufit/05-exercises.webp",
+        "w": 828,
+        "h": 1795,
+        "label": "Exercises",
+        "alt": "PetuFit exercise library: 5,632 animated exercises, with filters for muscle, type and equipment"
       }
     ],
     "tall": true,
-    "line": "Training and nutrition in one app: log workouts and meals, sync four watch brands, and get a daily recommendation on how hard to train.",
+    "line": "Training and nutrition all in one app: log workouts and meals, sync four watch brands, and get a daily recommendation on how hard to train.",
     "hook": "Reads sleep and heart-rate data from your watch each morning and recommends whether to train, go lighter or rest.",
-    "summary": "Workout logging, meal tracking and smartwatch data in one app, with a daily recommendation on whether to train, go lighter or rest.",
+    "summary": "Workout logging, meal tracking and smartwatch data all in one app, with a daily recommendation on whether to train, go lighter or rest.",
     "built": "Built on the open-source openGym tracker. I made the home screen, cards and the simple and detailed views fully data-driven, added notifications, and added sync with Garmin, Apple Watch, Fitbit and Pixel Watch. Sleep, heart rate, HRV and steps feed a morning recommendation: train as planned, go lighter or rest.",
     "features": [
       {
@@ -166,10 +189,39 @@ export const projects: Project[] = [
     "tone": "#e4e7f3",
     "imgs": [
       {
-        "src": "/work/learnit-workspace.webp",
-        "w": 1028,
-        "h": 708,
-        "alt": "LearnIT practice workspace: the problem, a code editor and passing tests"
+        "src": "/work/learnit/01-today.webp",
+        "w": 828,
+        "h": 1795,
+        "label": "Today",
+        "alt": "LearnIT today: the next lesson, a study timer and today's plan"
+      },
+      {
+        "src": "/work/learnit/02-tracks.webp",
+        "w": 828,
+        "h": 1795,
+        "label": "Tracks",
+        "alt": "LearnIT tracks: Revise, DSA and JavaScript and Web, each with its lessons, problems and progress"
+      },
+      {
+        "src": "/work/learnit/03-practice.webp",
+        "w": 828,
+        "h": 1795,
+        "label": "Practice",
+        "alt": "LearnIT practice workspace: a problem, a code editor, and Run tests and Save attempt buttons"
+      },
+      {
+        "src": "/work/learnit/04-roadmap.webp",
+        "w": 828,
+        "h": 1795,
+        "label": "Roadmap",
+        "alt": "LearnIT roadmap: 52 weeks in phases, with the current phase and its study weeks"
+      },
+      {
+        "src": "/work/learnit/05-calendar.webp",
+        "w": 828,
+        "h": 1795,
+        "label": "Calendar",
+        "alt": "LearnIT calendar: each day's problems, with missed, partly done and finished days marked"
       }
     ],
     "hook": "Lessons, tests and solutions are served only to signed-in users, so answers cannot be read from the page.",
@@ -276,10 +328,32 @@ export const projects: Project[] = [
     "tone": "#16141c",
     "imgs": [
       {
-        "src": "/work/saanjali-universe.webp",
-        "w": 1280,
-        "h": 800,
-        "alt": "Saanjali’s Universe: a 3D solar system with the Sun at the centre"
+        "src": "/work/saanjali/solar-system.webp",
+        "w": 1800,
+        "h": 1024,
+        "label": "Solar system",
+        "alt": "Saanjali's Universe: the solar system, with the Sun at the centre and the planets in orbit"
+      },
+      {
+        "src": "/work/saanjali/earth.webp",
+        "w": 1800,
+        "h": 1024,
+        "label": "Earth",
+        "alt": "Saanjali's Universe: Earth at the centre of the scene, with its city lights and name panel"
+      },
+      {
+        "src": "/work/saanjali/moon.webp",
+        "w": 1800,
+        "h": 1024,
+        "label": "Moon",
+        "alt": "Saanjali's Universe: the Moon, half lit, with its name panel below"
+      },
+      {
+        "src": "/work/saanjali/jupiter.webp",
+        "w": 1800,
+        "h": 1024,
+        "label": "Jupiter",
+        "alt": "Saanjali's Universe: Jupiter, banded and glowing, with its name panel below"
       }
     ],
     "line": "An interactive solar system built as a birthday gift. Each planet opens a room themed around something the recipient loves.",

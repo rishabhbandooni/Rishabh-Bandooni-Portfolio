@@ -336,9 +336,6 @@ footer.foot { padding: 20px 0 90px; font-size: 13px; color: var(--mute); }
 @keyframes caseUp { from { opacity: .55; transform: translateY(40px); } }
 /* Case pages have no side rail, so they use more of a wide screen */
 .casepage .wrap { width: min(1320px, 100% - 96px); }
-.casepage .chero { height: min(72vh, 680px); }
-.casepage .chero .cphones { gap: 32px; }
-.casepage .chero .cphones img { height: min(62vh, 600px); }
 .casepage .cbody { grid-template-columns: 220px minmax(0, 1fr); gap: 64px; }
 .casepage .cs .p { max-width: 72ch; }
 /* What it does */
@@ -348,7 +345,7 @@ footer.foot { padding: 20px 0 90px; font-size: 13px; color: var(--mute); }
 .feat h3 { font-family: var(--disp); font-size: 18px; font-weight: 800; letter-spacing: -.02em; line-height: 1.2; }
 .feat p { color: var(--ink2); font-size: 14.5px; line-height: 1.55; }
 .sub-p { font-size: 15px !important; margin: -6px 0 6px; }
-@media (max-width: 860px) { .casepage .wrap { width: calc(100% - 40px); } .casepage .chero { height: auto; padding: 24px 0; } .casepage .cbody { grid-template-columns: 1fr; gap: 0; } }
+@media (max-width: 860px) { .casepage .wrap { width: calc(100% - 40px); } .casepage .cbody { grid-template-columns: 1fr; gap: 0; } }
 .ch { display: grid; grid-template-columns: repeat(12, 1fr); gap: 20px; padding: 36px 0 10px; }
 .ch .kick { grid-column: 1 / -1; }
 .ch h1 { grid-column: 1 / 9; font-family: var(--disp); font-size: clamp(36px, 5vw, 56px); letter-spacing: -.04em; line-height: 1; font-weight: 800; }
@@ -358,10 +355,6 @@ footer.foot { padding: 20px 0 90px; font-size: 13px; color: var(--mute); }
 .ch dt { font-family: var(--mono); font-size: 11px; color: var(--mute); text-transform: uppercase; letter-spacing: .06em; }
 .ch dd { margin: 2px 0 0; font-size: 14px; }
 .ch dd a { color: var(--acc); text-decoration: underline; text-underline-offset: 3px; }
-.chero { margin: 28px 0 48px; height: min(54vh, 460px); border-radius: 22px; display: grid; place-items: center; overflow: hidden; }
-.chero img { max-height: 86%; max-width: 86%; width: auto; height: auto; border-radius: 8px; }
-.chero .cphones { display: flex; gap: 20px; height: 88%; align-items: center; }
-.chero .cphones img { height: min(48vh, 410px); max-height: 100%; width: auto; max-width: none; border: 4px solid #0d110d; border-radius: 22px; }
 .cbody { display: grid; grid-template-columns: 200px 1fr; gap: 48px; padding-bottom: 80px; }
 .toc { position: sticky; top: 76px; align-self: start; display: grid; gap: 2px; }
 .toc a { font-family: var(--mono); font-size: 12px; color: var(--mute); padding: 5px 0 5px 12px; border-left: 2px solid var(--line); transition: color .2s, border-color .2s; }
@@ -426,7 +419,6 @@ main:focus { outline: none; }
 }
 @media (max-width: 560px) {
   .hero { padding-top: 96px; }
-  .chero .cphones img { height: min(40vh, 320px, calc(100vw - 65px)); }
 }
 
 /* Accordion icon: a chevron in a soft circle that turns over when its section opens */
@@ -515,3 +507,21 @@ main:focus { outline: none; }
   .bp-sheet text { opacity: 1; }
   .bp-sheet .dot { display: none; }
 }
+
+/* Screenshot gallery: an app-store style row. Swipe, scroll or step through with the arrows */
+.chero { margin: 28px 0 48px; }
+.gal { --gh: min(540px, 66vh); }
+.gal *, .gal *::before, .gal *::after { box-sizing: border-box; }
+.gal-track { position: relative; display: flex; gap: 22px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 24px; padding: 24px; scrollbar-width: none; overscroll-behavior-x: contain; }
+.gal-track::-webkit-scrollbar { display: none; }
+.gal-track:focus-visible { outline: 2px solid currentColor; outline-offset: -6px; border-radius: 18px; }
+.gal-slide { flex: 0 0 auto; scroll-snap-align: start; }
+.gal-slide.is-phone { height: var(--gh); width: calc(var(--gh) * var(--ar)); }
+.gal-slide.is-laptop { width: min(860px, 100%); }
+.gal-track > :first-child { margin-inline-start: auto; }
+.gal-track > :last-child { margin-inline-end: auto; }
+.gal-frame { position: relative; height: 100%; overflow: hidden; }
+.is-laptop .gal-frame { height: auto; border-radius: 14px; background: #0f1115; box-shadow: 0 34px 60px -28px rgba(0, 0, 0, .6); }
+.is-laptop img { display: block; width: 100%; height: auto; }
+.is-phone .gal-frame { border: 7px solid #0b0d0b; border-radius: 42px; outline: 1px solid rgba(255, 255, 255, .14); outline-offset: -1px; background: #0b0d0b; box-shadow: 0 34px 60px -28px rgba(0, 0, 0, .65); }
+.is-phone img { display: block; width: 100%; height: 100%; object-fit: cover; }
