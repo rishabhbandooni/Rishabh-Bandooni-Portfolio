@@ -36,7 +36,7 @@ export default function Home() {
               <h1>I build interfaces <br />people use <em className="nw">every day.</em></h1>
             </div>
             <div className="in-desc">
-              <p>{profile.intro}</p>
+              <p>{profile.intro.split("Frontend is more than layout to me.")[0]}<strong className="hi">Frontend is more than layout to me.</strong>{profile.intro.split("Frontend is more than layout to me.")[1]}</p>
               <span className="chip"><i />Frontend Developer at Sigma World</span>
             </div>
             <div className="row in-cta">

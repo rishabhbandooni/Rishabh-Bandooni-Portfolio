@@ -27,7 +27,7 @@ export const profile = {
     "linkedin": "https://www.linkedin.com/in/rishabh-bandooni"
   },
   "headline": "I build interfaces people use every day, and the apps I wish already existed.",
-  "intro": "5+ years of shipping React and Next.js: a lottery platform that serves several brands from one codebase, Suzuki's CMS, a recruitment platform and a city guide. Outside work, I build and ship my own products end to end.",
+  "intro": "I've been a frontend developer for 5+ years. I've worked on a car brand's website, a city guide, a hiring platform, and a multi-brand app that has to change for one brand without breaking the others. Frontend is more than layout to me. I care how a product feels to use, from how fast it responds to how it moves.",
   "now": "Frontend at Sigma World",
   "belief": "I care about the parts users never see but always feel: how fast it loads, state that never lies, and interfaces that still work with a keyboard."
 };
