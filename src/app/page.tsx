@@ -1,13 +1,15 @@
 import { Suspense } from "react";
-import { aiBuilt, aiHelps, aiOwn, aiStat, craft, experience, profile, projects, skills, uses } from "@/data/site";
+import { aiBuilt, aiHelps, aiOwn, craft, experience, profile, projects, skills, uses } from "@/data/site";
 import { Craft } from "@/components/Craft";
 import { CopyEmail } from "@/components/CopyEmail";
+import { Disclosure } from "@/components/Disclosure";
 import { Lanes } from "@/components/Lanes";
 import { Projects } from "@/components/Projects";
 import { Rail, type Section } from "@/components/Rail";
 import { Shell } from "@/components/Shell";
 import { Reveal } from "@/components/Reveal";
 import { Skills } from "@/components/Skills";
+import { TermToggle } from "@/components/TermToggle";
 import { Timeline } from "@/components/Timeline";
 import { World } from "@/components/World";
 
@@ -40,9 +42,10 @@ export default function Home() {
             <div className="row in-cta">
               <a className="btn primary" href="#work">See my work</a>
               <a className="btn" href="/resume.pdf">Resume</a>
+              <TermToggle />
             </div>
           </div>
-          <div className="in-term">
+          <div className="in-term" id="term">
             <Suspense fallback={null}><Shell /></Suspense>
           </div>
         </section>
@@ -50,8 +53,8 @@ export default function Home() {
         <section id="work" className="sec">
           <div className="wrap" data-enter>
           <div className="head" data-w={projects[0].slug}>
-            <div><span className="kick mono">Selected work</span><h2>Three products I built and shipped</h2></div>
-            <p>Each one opens into the full story: the decisions, what they cost, and how to check them yourself.</p>
+            <div><span className="kick mono">Selected work</span><h2>What I build after work</h2></div>
+            <p>I like following an idea far enough to see if it works. Here are three live side projects and the case study for each.</p>
           </div>
           <Suspense fallback={null}><Projects projects={projects} /></Suspense>
           </div>
@@ -79,21 +82,17 @@ export default function Home() {
                 <h2>Agents draft. Tests decide. <em>I ship.</em></h2>
                 <p className="sub">I design the system and own the decisions. AI speeds up the drafting, inside boundaries I set.</p>
                 <Suspense fallback={null}><Lanes /></Suspense>
-                <div className="stat"><b>{aiStat.v}</b><p>{aiStat.l}</p></div>
               </div>
               <div className="owns">
-                <div className="own-me">
-                  <h3 className="mono">What I own</h3>
+                <Disclosure className="own-me" title="What I own" defaultOpen>
                   <ul>{aiOwn.map((a) => <li key={a.t}><b>{a.t}</b><span>{a.d}</span></li>)}</ul>
-                </div>
-                <div className="own-ai">
-                  <h3 className="mono">Where AI helps</h3>
+                </Disclosure>
+                <Disclosure className="own-ai" title="Where AI helps">
                   <ul>{aiHelps.map((a) => <li key={a}>{a}</li>)}</ul>
-                </div>
+                </Disclosure>
               </div>
             </div>
-            <div className="built">
-              <h3 className="mono">AI I built into products, with guardrails</h3>
+            <Disclosure className="built" title="AI I built into products, with guardrails">
               <div className="built-row">
                 {aiBuilt.map((a) => (
                   <article key={a.where} className="built-card">
@@ -103,7 +102,7 @@ export default function Home() {
                   </article>
                 ))}
               </div>
-            </div>
+            </Disclosure>
           </div>
         </section>
 

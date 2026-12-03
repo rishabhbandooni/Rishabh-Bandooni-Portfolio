@@ -4,7 +4,9 @@ export type Shot = { src: string; w: number; h: number; alt: string };
 export type Decision = { q: string; a: string; gain: string; cost: string };
 export type Stat = { v: string; l: string };
 export type Project = {
-  slug: string; name: string; kind: string; hook: string; year: string; url: string; host: string; tone: string;
+  slug: string; name: string; kind: string; hook: string; year: string;
+  /** One short sentence for the homepage card; the detail lives in the case study. */
+  summary: string; url: string; host: string; tone: string;
   imgs: Shot[]; tall?: boolean;
   /** A public page to explore when the live site itself is private. */
   peek?: { url: string; host: string };
@@ -34,7 +36,7 @@ export const projects: Project[] = [
   {
     "slug": "petufit",
     "name": "PetuFit",
-    "kind": "Fitness & Indian food app",
+    "kind": "Fitness & nutrition app",
     "year": "2026",
     "url": "https://petufit-8c7da.web.app",
     "host": "petufit-8c7da.web.app",
@@ -54,41 +56,42 @@ export const projects: Project[] = [
       }
     ],
     "tall": true,
-    "line": "Workouts and home food in one app. I wanted to log bench press and dal-roti in the same place.",
-    "hook": "Knows what a katori of dal is, and reads your Garmin to tell you whether to train today.",
-    "built": "I started from the open-source openGym tracker and built on it. The home screen, cards and the simple and detailed views are all driven by data. I added notifications, and sync with Garmin, Apple Watch, Fitbit and Pixel Watch: sleep, heart rate, HRV and steps become a morning verdict to train as planned, go lighter or rest.",
+    "line": "Training and nutrition in one app: log workouts and meals, sync four watch brands, and get a daily recommendation on how hard to train.",
+    "hook": "Reads sleep and heart-rate data from your watch each morning and recommends whether to train, go lighter or rest.",
+    "summary": "Workout logging, meal tracking and smartwatch data in one app, with a daily recommendation on whether to train, go lighter or rest.",
+    "built": "Built on the open-source openGym tracker. I made the home screen, cards and the simple and detailed views fully data-driven, added notifications, and added sync with Garmin, Apple Watch, Fitbit and Pixel Watch. Sleep, heart rate, HRV and steps feed a morning recommendation: train as planned, go lighter or rest.",
     "features": [
       {
-        "t": "Log a workout in seconds",
-        "d": "Sets, reps and weights with plate and dumbbell helpers, supersets, swipe to edit, a rest timer, and personal records flagged the moment you lift them."
+        "t": "Fast workout logging",
+        "d": "Sets, reps and weights with plate and dumbbell calculators, supersets, swipe to edit, a rest timer, and personal records flagged as they happen."
       },
       {
-        "t": "Snap a whiteboard",
-        "d": "Photograph a workout written on a gym board or in a notebook, and the coach reads it into exercises and sets for you to check."
+        "t": "Workouts from a photo",
+        "d": "Photograph a workout written on a gym whiteboard or in a notebook, and the coach converts it into exercises and sets for review."
       },
       {
-        "t": "Log food the way you'd say it",
-        "d": "Search about 1,900 Indian foods offline (dahi, chawal, doodh), snap a photo of your plate, describe a meal in a sentence, or scan a packet's nutrition label. Every AI estimate is editable before it's saved."
+        "t": "Flexible food logging",
+        "d": "Search about 1,900 foods offline, photograph a meal, describe it in a sentence, or scan a nutrition label. Every AI estimate can be edited before it is saved."
       },
       {
-        "t": "Ustaad, the AI coach",
-        "d": "Drafts a week of training and food targets for you to approve, writes a Sunday review, explains form-check angles in plain words, and compares progress photos only when you ask."
+        "t": "An AI coach that proposes",
+        "d": "Drafts a week of training and nutrition targets for approval, writes a weekly review, explains form-check results in plain language, and compares progress photos only on request."
       },
       {
-        "t": "Knows when to push",
-        "d": "Turns sleep, HRV and resting heart rate from your watch into a morning call: train as planned, go lighter or rest. It also spots a stalled lift and suggests a lighter week."
+        "t": "Daily readiness",
+        "d": "Turns sleep, HRV and resting heart rate from your watch into a daily recommendation, and suggests a lighter week when a lift stalls."
       },
       {
-        "t": "Progress you can see",
-        "d": "History, stats, muscle balance, measurements and side-by-side progress photos."
+        "t": "Visible progress",
+        "d": "History, statistics, muscle balance, body measurements and side-by-side progress photos."
       },
       {
-        "t": "Train with friends",
-        "d": "A feed with cheers, chats and shared challenges."
+        "t": "Training with friends",
+        "d": "A feed with reactions, chat and shared challenges."
       },
       {
-        "t": "For beginners and lifters",
-        "d": "A Simple mode that shows only today and the week, a Detailed mode with every tool, 18 languages, installable and offline."
+        "t": "Two levels of detail",
+        "d": "A Simple mode that shows only today and the week, and a Detailed mode with every tool. Available in 18 languages, installable and usable offline."
       }
     ],
     "role": "Product, design and engineering. Built on the open-source openGym.",
@@ -102,45 +105,45 @@ export const projects: Project[] = [
       "Web Workers",
       "PWA"
     ],
-    "problem": "I hit Hevy's limit on free workouts, and I still had to open another app to log lunch. Most food apps don't know what a katori of dal is.",
+    "problem": "The free tier of my workout app capped how many workouts I could log, and nutrition needed a separate app that handled home-cooked meals poorly. I wanted training and food in one place.",
     "decisions": [
       {
-        "q": "Search food on the phone, not through an API",
-        "a": "About 1,900 Indian foods ship with the app and are searched in a web worker, so it works offline and understands words like doodh, dahi and chawal.",
-        "gain": "Instant search that works offline and costs nothing",
-        "cost": "The first visit downloads the list. After that, search is instant."
+        "q": "Food search runs on the device",
+        "a": "About 1,900 foods ship with the app and are searched in a Web Worker, so search is instant, works offline and understands everyday dish names.",
+        "gain": "Instant, offline search at no cost",
+        "cost": "The first visit downloads the food list. After that, search is instant."
       },
       {
-        "q": "The coach suggests, you decide",
-        "a": "The Gemini coach drafts a week of workouts and food targets, and you approve them before anything changes. The AI food scanner works the same way: you can correct the estimate first.",
-        "gain": "A bad guess never ends up in your log",
+        "q": "The coach proposes, the user approves",
+        "a": "The Gemini coach drafts a week of workouts and nutrition targets, and nothing changes until you approve it. The AI food scanner works the same way: you can correct an estimate before it is saved.",
+        "gain": "An incorrect estimate never reaches your log",
         "cost": "One extra tap to approve"
       },
       {
-        "q": "Health data nobody else can touch",
-        "a": "Garmin keys and Google tokens are sealed with AES-256-GCM before they're stored. The Apple Health key is kept only as a SHA-256 hash. Security rules let you read your own health data, and no phone can write it: only the server can. Google sign-in uses a one-time state that expires in ten minutes, and every reading is range-checked, so a bad value is dropped instead of saved.",
-        "gain": "A leaked database dump has no usable keys in it",
+        "q": "Health data protected at rest",
+        "a": "Garmin keys and Google tokens are encrypted with AES-256-GCM before they are stored, and the Apple Health key is kept only as a SHA-256 hash. Security rules let you read your own health data, but only the server can write it. Google sign-in uses a one-time state that expires in ten minutes, and every reading is range-checked, so an invalid value is discarded instead of saved.",
+        "gain": "A leaked database dump contains no usable keys",
         "cost": "Rotating the master secret means reconnecting each watch"
       },
       {
         "q": "Form checks stay on the device",
         "a": "MediaPipe pose detection loads only when you open the form check, and the video never leaves the phone.",
-        "gain": "Privacy, and no server bill",
-        "cost": "A lighter model than a server would give me"
+        "gain": "Privacy, and no server cost",
+        "cost": "A lighter model than a server could run"
       },
-      {"q": "AI that can't break the app", "a": "Every model answer is parsed and range-checked on the server before the app sees it; a malformed reply becomes a clear error, not bad data in your log. The model gets a short profile summary, never your history.", "gain": "Wrong numbers never reach a person's log, and requests stay small and cheap", "cost": "More validation code for every new AI feature"},
-      {"q": "One app for beginners and lifters", "a": "Simple and Detailed modes share the same logging screen and data; only the home and navigation change, and switching never touches what you've logged.", "gain": "New users aren't overwhelmed and experienced lifters keep every tool", "cost": "Two home layouts to design and test"},
-      {"q": "Confidence to keep shipping", "a": "518 test files cover the app and the server functions: logging edge cases like plates, supersets and swipes, the coach's failure paths, and the health parsers.", "gain": "I can refactor big screens without breaking someone's training log", "cost": "Writing tests alongside every feature takes time"}
+      {"q": "AI output is validated before use", "a": "Every model response is parsed and range-checked on the server before the app sees it. A malformed response becomes a clear error, not bad data in your log. The model receives a short profile summary, never your full history.", "gain": "Wrong numbers never reach a log, and requests stay small and inexpensive", "cost": "More validation code for every new AI feature"},
+      {"q": "One app for beginners and experienced lifters", "a": "Simple and Detailed modes share the same logging screen and data. Only the home screen and navigation change, and switching never alters what you have logged.", "gain": "New users are not overwhelmed, and experienced lifters keep every tool", "cost": "Two home layouts to design and test"},
+      {"q": "Test coverage that supports change", "a": "518 test files cover the app and the server functions: logging edge cases such as plates, supersets and swipes, the coach’s failure paths, and the health-data parsers.", "gain": "Large screens can be refactored without breaking anyone’s training log", "cost": "Writing tests alongside every feature takes time"}
     ],
     "proof": [
-      "Open the guest app, turn on airplane mode, and search for 'dahi'. Results still appear.",
+      "Open the guest app, turn on airplane mode and search for a food. Results still appear.",
       "Ask the coach for a plan. Nothing is saved until you approve it.",
-      "Try writing to someone's health data from the browser console. The rules refuse it."
+      "Try writing to another user’s health data from the browser console. The security rules reject it."
     ],
     "numbers": [
       {
         "v": "~1,900",
-        "l": "Indian foods, searchable offline"
+        "l": "foods, searchable offline"
       },
       {
         "v": "4",
@@ -151,7 +154,7 @@ export const projects: Project[] = [
         "l": "monthly running cost"
       }
     ],
-    "next": "A shared challenges view for my friends."
+    "next": "A shared challenges view for training with friends."
   },
   {
     "slug": "learnit",
@@ -169,37 +172,38 @@ export const projects: Project[] = [
         "alt": "LearnIT practice workspace: the problem, a code editor and passing tests"
       }
     ],
-    "hook": "Answers stay locked on the server until you sign in, so nobody can peek at a solution.",
-    "line": "A 52-week plan for frontend interviews, with problems that run against real tests in the browser.",
-    "built": "Lessons, quizzes, coding problems, spaced re-solves and timed machine-coding rounds in one daily plan.",
+    "hook": "Lessons, tests and solutions are served only to signed-in users, so answers cannot be read from the page.",
+    "summary": "A 52-week frontend interview plan where every coding problem runs against real tests in the browser, and answers unlock only after sign-in.",
+    "line": "A 52-week frontend interview plan with lessons, quizzes and coding problems that run against real tests in the browser.",
+    "built": "Combines lessons, quizzes, coding problems, spaced re-solves and timed machine-coding rounds in a single daily plan.",
     "features": [
       {
-        "t": "One calm daily plan",
-        "d": "52 weeks on a calendar. Each day already says what to do: a lesson, a quiz and problems, with nothing to choose."
+        "t": "A single daily plan",
+        "d": "52 weeks on a calendar. Each day already lists the lesson, quiz and problems, so there is nothing to decide."
       },
       {
         "t": "Lessons with recall quizzes",
-        "d": "Short, interview-grade quizzes after each lesson, so you check what stuck instead of re-reading."
+        "d": "Short, interview-level quizzes after each lesson test what you retained instead of asking you to re-read."
       },
       {
         "t": "Real code, real tests",
-        "d": "A CodeMirror editor where your solution runs against real tests in the browser, with helpers for linked lists, trees and fake timers."
+        "d": "A CodeMirror editor runs your solution against real tests in the browser, with helpers for linked lists, trees and fake timers."
       },
       {
-        "t": "Re-solves that beat forgetting",
-        "d": "Problems come back from a blank file after 3 and 21 days, placed straight into your plan."
+        "t": "Spaced re-solves",
+        "d": "Solved problems return from a blank file after 3 and 21 days and are scheduled into the plan automatically."
       },
       {
         "t": "Machine-coding rounds",
-        "d": "Timed UI build tasks with a checklist, the way real frontend rounds run."
+        "d": "Timed UI build tasks with a checklist, modelled on real frontend interview rounds."
       },
       {
         "t": "Hints that teach",
-        "d": "Levelled hints that never contain code, so you still write the solution yourself."
+        "d": "Levelled hints that never include code, so you still write the solution yourself."
       },
       {
-        "t": "Progress on every device",
-        "d": "Sign in once and your plan, attempts and streak follow you."
+        "t": "Submit on LeetCode",
+        "d": "For problems that exist on LeetCode, a passing solution is adapted to LeetCode’s function signature and copied in one click, with a link to the matching problem."
       },
       {
         "t": "Keyboard-first",
@@ -216,31 +220,31 @@ export const projects: Project[] = [
       "Vitest",
       "Vercel"
     ],
-    "problem": "Prep sites either bury you in problems or teach without context. I wanted one calm daily plan that won't let me read an answer and call it learned.",
+    "problem": "Most preparation sites either overwhelm you with problems or teach without context. I wanted one structured daily plan that requires solving a problem, not just reading its answer.",
     "decisions": [
       {
-        "q": "Answers live on the server",
-        "a": "Lessons, tests and solutions never ship in the bundle. The browser fetches them from an API that checks a Firebase ID token on every request.",
-        "gain": "Signed-out visitors can't read a single answer",
-        "cost": "One extra request after sign-in. An ETag means a returning tab gets a 304 instead of downloading about 226 KB again."
+        "q": "Answers stay on the server",
+        "a": "Lessons, tests and solutions are never included in the client bundle. The browser fetches them from an API that verifies a Firebase ID token on every request.",
+        "gain": "Signed-out visitors cannot read a single answer",
+        "cost": "One extra request after sign-in. With ETag revalidation, a returning tab receives a 304 instead of downloading about 226 KB again."
       },
       {
-        "q": "Learner code runs in a worker",
-        "a": "Code runs in a web worker with a time limit, plus helpers for linked lists, trees and fake timers, so debounce and Promise.all are tested on how they behave.",
-        "gain": "An infinite loop can't freeze the tab",
-        "cost": "Workers can't touch the DOM, so DOM problems become build tasks with a checklist"
+        "q": "Learner code runs in a Web Worker",
+        "a": "Code runs in a Web Worker with a time limit, plus helpers for linked lists, trees and fake timers, so functions such as debounce and Promise.all are tested on how they behave.",
+        "gain": "An infinite loop cannot freeze the tab",
+        "cost": "Workers cannot access the DOM, so DOM problems become build tasks with a checklist"
       },
       {
-        "q": "AI writes drafts, a validator decides",
-        "a": "Research agents wrote sourced reports, I turned them into a brief, and writer agents drafted the weeks. Nothing ships unless it passes 874 checks: every solution passes its own tests and every starter fails them.",
+        "q": "AI drafts, a validator decides",
+        "a": "Research agents produced sourced reports, I turned them into a brief, and writer agents drafted the weeks. Nothing ships unless it passes 874 checks: every solution passes its own tests and every starter fails them.",
         "gain": "52 weeks of content I can trust",
         "cost": "Slower than letting a model write freely"
       },
-      {"q": "Hints that teach instead of answer", "a": "Hints come in levels and never include code. A model writes them on demand, but it gets 8 seconds; if it's slow or unavailable, the hand-written hint for that level appears instead.", "gain": "Practice never stalls on a slow model, and nobody gets handed the answer", "cost": "Every problem needs hand-written hints as the fallback"},
-      {"q": "Remembering beats re-reading", "a": "Based on spacing research, solved problems return from a blank file after 3 and 21 days, and the scheduler fits them into the daily plan.", "gain": "You prove you can still solve it, not that you recognise it", "cost": "Some days carry a re-solve on top of new work"}
+      {"q": "Hints that teach rather than answer", "a": "Hints come in levels and never include code. A model writes them on demand with an 8-second limit; if it is slow or unavailable, the hand-written hint for that level appears instead.", "gain": "Practice never stalls on a slow model, and no one is handed the answer", "cost": "Every problem needs hand-written hints as the fallback"},
+      {"q": "Retrieval over re-reading", "a": "Based on spacing research, solved problems return from a blank file after 3 and 21 days, and the scheduler fits them into the daily plan.", "gain": "You prove you can still solve a problem, not just recognise it", "cost": "Some days include a re-solve on top of new work"}
     ],
     "proof": [
-      "Signed out, open any lesson URL. You only see the sign-in screen.",
+      "Signed out, open any lesson URL. Only the sign-in screen appears.",
       "Call /api/curriculum without a token. It returns 401."
     ],
     "numbers": [
@@ -249,21 +253,22 @@ export const projects: Project[] = [
         "l": "automated checks on the content"
       },
       {
-        "v": "0",
-        "l": "answers shipped to the browser"
+        "v": "1 click",
+        "l": "to copy a passing solution to LeetCode"
       },
       {
         "v": "52",
         "l": "weeks, with re-solves at 3 and 21 days"
       }
     ],
-    "next": "Pick the next problem from your weakest pattern, and add a practice list you can browse."
+    "next": "Recommend the next problem from the learner’s weakest pattern, and add a practice list to browse."
   },
   {
     "slug": "saanjali",
     "name": "Saanjali's Universe",
-    "kind": "A 3D birthday gift",
-    "hook": "The Moon runs on NASA data. Its phases and earthshine aren't animated; they just happen.",
+    "kind": "Interactive 3D gift",
+    "hook": "The Moon is rendered from NASA elevation and colour data, so its phases and earthshine come from real lighting, not animation.",
+    "summary": "An interactive 3D solar system built as a birthday gift, with a Moon rendered from NASA data and a themed room behind every planet.",
     "year": "2026",
     "url": "https://saanjalis-lil-world.vercel.app",
     "host": "saanjalis-lil-world.vercel.app",
@@ -277,32 +282,32 @@ export const projects: Project[] = [
         "alt": "Saanjali’s Universe: a 3D solar system with the Sun at the centre"
       }
     ],
-    "line": "A solar system I built for a friend's birthday. Every planet opens a room built around something she loves.",
-    "built": "You scroll through space, and the planets open into a cinema, a library, a music observatory and a wardrobe. The Moon is built from NASA's Lunar Reconnaissance Orbiter data, Pluto wears New Horizons' colour map, and there's a black hole and a Milky Way you can zoom out to.",
+    "line": "An interactive solar system built as a birthday gift. Each planet opens a room themed around something the recipient loves.",
+    "built": "Scrolling moves through space, and the planets open into a cinema, a library, a music observatory and a wardrobe. The Moon is built from NASA Lunar Reconnaissance Orbiter data, Pluto uses the New Horizons colour map, and the view zooms out to a black hole and the Milky Way.",
     "features": [
       {
-        "t": "A solar system you scroll through",
-        "d": "Scrolling flies the camera from planet to planet. Click one and the camera flies in before its room opens."
+        "t": "Scroll-driven navigation",
+        "d": "Scrolling moves the camera from planet to planet. Selecting one flies the camera in before its room opens."
       },
       {
-        "t": "Every planet is a room",
-        "d": "A cinema, a library, a sound observatory, a wardrobe, and two silent animated short films you advance by scrolling."
+        "t": "Each planet is a room",
+        "d": "A cinema, a library, a sound observatory, a wardrobe, and two silent animated short films that advance as you scroll."
       },
       {
         "t": "A Moon built from NASA data",
-        "d": "Colour from NASA's LROC mosaic and relief from the LRO laser altimeter. Lit by the same Sun as Earth, so phases, earthshine and libration simply happen."
+        "d": "Colour from NASA’s LROC mosaic and relief from the LRO laser altimeter. Lit by the same Sun as Earth, so phases, earthshine and libration occur naturally."
       },
       {
         "t": "Zoom out to the galaxy",
-        "d": "Past Pluto in its New Horizons colours to a black hole and the Milky Way, with a \"light-years from home\" readout inspired by NASA Eyes."
+        "d": "Past Pluto in its New Horizons colours to a black hole and the Milky Way, with a light-years-from-home readout inspired by NASA Eyes."
       },
       {
-        "t": "Real things inside",
-        "d": "Films from TMDB, books from Google Books, and music from Spotify with lyrics, all chosen for one person."
+        "t": "Real content inside",
+        "d": "Films from TMDB, books from Google Books, and music from Spotify with lyrics, curated for one person."
       },
       {
-        "t": "A door for one visitor",
-        "d": "A Wordle-style word gate, then a password. The solar system itself is public to explore."
+        "t": "Private by design",
+        "d": "A word-puzzle gate followed by a password. The solar system itself is public to explore."
       }
     ],
     "role": "Concept, art direction, 3D and engineering.",
@@ -313,32 +318,32 @@ export const projects: Project[] = [
       "GLSL",
       "Firebase"
     ],
-    "problem": "It had to feel handmade, run smoothly on a laptop and open for exactly one visitor.",
+    "problem": "The brief: it had to feel handcrafted, run smoothly on an ordinary laptop and open for exactly one visitor.",
     "decisions": [
       {
-        "q": "The Moon is science, the planets are cinema",
-        "a": "The Moon uses NASA's LROC colour mosaic and a relief map from LRO's laser altimeter, with its real size ratio (0.2727), eccentricity (0.0549), orbital tilt (5.145°) and spin-axis tilt (1.54°). It's lit by the same Sun as Earth, so phases, the terminator, earthshine and libration come out of the maths instead of being animated. The planets keep their true order but compressed distances, because at real scale Neptune would never move.",
-        "gain": "Accurate where it matters, and still beautiful to fly through",
-        "cost": "Two rules in one scene, so the code documents which is which"
+        "q": "Scientific Moon, cinematic planets",
+        "a": "The Moon uses NASA’s LROC colour mosaic and a relief map from LRO’s laser altimeter, with its real size ratio (0.2727), eccentricity (0.0549), orbital tilt (5.145°) and spin-axis tilt (1.54°). It is lit by the same Sun as Earth, so phases, the terminator, earthshine and libration emerge from the maths rather than animation. The planets keep their true order but use compressed distances; at real scale, Neptune would never appear to move.",
+        "gain": "Accurate where it matters, and still compelling to fly through",
+        "cost": "Two sets of rules in one scene, so the code documents which applies where"
       },
       {
         "q": "Private, but playful",
-        "a": "A Wordle-style word gate, then a password door. One controller decides who gets in, so every new room is protected by default.",
+        "a": "A Wordle-style word gate followed by a password. A single controller decides who gets in, so every new room is protected by default.",
         "gain": "Adding a planet needs no extra gate code",
-        "cost": "More design up front"
+        "cost": "More design work up front"
       },
       {
-        "q": "Scroll is the camera",
-        "a": "Scrolling moves the camera between planets, and clicking one starts a flight before its page opens.",
+        "q": "Scroll controls the camera",
+        "a": "Scrolling moves the camera between planets, and selecting one starts a flight before its page opens.",
         "gain": "The visitor sets the pace",
-        "cost": "3D driven by scroll needs a careful frame budget"
+        "cost": "Scroll-driven 3D needs a careful frame budget"
       },
-      {"q": "A Moon that looks real up close", "a": "I computed the relief normals at the source's full resolution and only then averaged them down, so the surface keeps its real slopes instead of turning into a smooth billiard ball.", "gain": "Craters and terrain hold up when the camera gets close", "cost": "Heavier preprocessing of the textures"},
-      {"q": "Testing what unit tests can't see", "a": "Headless probe scripts fly the camera through a shot list and grade Earth's and Mars's terrain, so a visual regression shows up before anyone opens the site.", "gain": "3D changes ship with evidence, not just a glance", "cost": "Shot lists to maintain as scenes change"}
+      {"q": "A Moon that holds up close", "a": "Relief normals are computed at the source’s full resolution and only then downsampled, so the surface keeps its real slopes instead of looking smooth.", "gain": "Craters and terrain hold up when the camera gets close", "cost": "Heavier preprocessing of the textures"},
+      {"q": "Testing what unit tests cannot see", "a": "Headless probe scripts fly the camera through a shot list and grade Earth’s and Mars’s terrain, so a visual regression is caught before release.", "gain": "3D changes ship with evidence, not just a glance", "cost": "Shot lists to maintain as scenes change"}
     ],
     "proof": [
-      "The gate is private on purpose. I'm happy to walk you through it on a call.",
-      "Open the public universe and scroll: you fly from planet to planet. Hover one to see it come alive, and find the Moon."
+      "The gate is private by design. I am happy to walk you through it on a call.",
+      "Open the public universe and scroll to fly from planet to planet. Hover over a planet to see it respond, and find the Moon."
     ],
     "numbers": [
       {
@@ -351,10 +356,10 @@ export const projects: Project[] = [
       },
       {
         "v": "1",
-        "l": "visitor, on purpose"
+        "l": "intended visitor"
       }
     ],
-    "next": "It's a finished gift. What I learned about scroll and 3D goes into my next experiment."
+    "next": "Complete as a gift. The scroll and 3D techniques carry into future projects."
   }
 ];
 
@@ -509,16 +514,20 @@ export const skills: SkillGroup[] = [
   }
 ];
 
-/** Where each skill was used: [place, what]. Shown when someone taps a skill. */
+/** Where each skill was used, matched to the résumé: work first, then projects. Shown when someone taps a skill. */
 export const uses: Record<string, [string, string][]> = {
   "JavaScript": [
     [
-      "LearnIT",
-      "A test runner and helpers for linked lists, trees and fake timers"
-    ],
-    [
       "So City",
       "The whole React codebase for 2.5 years"
+    ],
+    [
+      "Webcubator",
+      "A React admin dashboard for onboarding, leave, attendance and billing"
+    ],
+    [
+      "LearnIT",
+      "A test runner with helpers for linked lists, trees and fake timers"
     ]
   ],
   "TypeScript": [
@@ -528,19 +537,27 @@ export const uses: Record<string, [string, string][]> = {
     ],
     [
       "LearnIT",
-      "The whole app, strict mode"
+      "The whole app, in strict mode"
     ]
   ],
   "HTML": [
     [
       "Webcubator",
-      "Structured data that lifted mtap's SEO score above 90"
+      "Structured data that helped take mtap above 90 in every Lighthouse category"
+    ],
+    [
+      "So City",
+      "A server-rendered rebuild of the main site"
     ]
   ],
   "CSS": [
     [
       "Sigma World",
-      "Theme variables that re-skin one codebase for each brand"
+      "Theme variables and CSS Modules that re-skin one codebase per brand"
+    ],
+    [
+      "So City",
+      "A new component structure for the main site"
     ],
     [
       "Saanjali's Universe",
@@ -553,26 +570,38 @@ export const uses: Record<string, [string, string][]> = {
       "The iLotto player app, React 19"
     ],
     [
+      "Suzuki Digital",
+      "CMS features for car models, popups, scheduling and news"
+    ],
+    [
+      "Webcubator",
+      "A React admin dashboard for onboarding, leave, attendance and billing"
+    ],
+    [
       "So City",
-      "Sole owner of the React codebase"
+      "Sole owner of the React codebase for 2.5 years"
     ],
     [
       "PetuFit",
-      "React 19 PWA"
+      "A React 19 PWA"
+    ],
+    [
+      "LearnIT",
+      "React 19 on the Next.js App Router"
     ]
   ],
   "Next.js": [
     [
       "Sigma World",
-      "Next.js 16 multi-brand app"
+      "One Next.js 16 codebase for several operator brands"
     ],
     [
       "Suzuki Digital",
-      "CMS-driven pages for car sites"
+      "CMS-driven pages for Suzuki's car sites"
     ],
     [
       "Webcubator",
-      "A recruitment platform from scratch"
+      "A recruitment platform for 3 user types"
     ],
     [
       "LearnIT",
@@ -592,7 +621,7 @@ export const uses: Record<string, [string, string][]> = {
     ],
     [
       "LearnIT",
-      "Progress store synced to Firestore"
+      "A progress store synced to Firestore"
     ]
   ],
   "Tailwind CSS": [
@@ -604,7 +633,7 @@ export const uses: Record<string, [string, string][]> = {
   "CSS Modules": [
     [
       "Sigma World",
-      "Brand-safe styles that never leak between operators"
+      "Brand styles that never leak between operators"
     ]
   ],
   "Zod": [
@@ -622,7 +651,7 @@ export const uses: Record<string, [string, string][]> = {
   "Socket.IO": [
     [
       "Sigma World",
-      "Live chat with typing indicators and auto-reconnect"
+      "Live chat with one merged message history"
     ]
   ],
   "WebSockets": [
@@ -633,12 +662,12 @@ export const uses: Record<string, [string, string][]> = {
   ],
   "REST": [
     [
-      "Suzuki Digital",
-      "CMS APIs for models, popups and scheduling"
+      "Sigma World",
+      "Wallet, KYC and lottery APIs"
     ],
     [
-      "Sigma World",
-      "Wallet and lottery APIs"
+      "Suzuki Digital",
+      "CMS APIs for car models, popups and scheduling"
     ]
   ],
   "OpenAPI": [
@@ -650,7 +679,7 @@ export const uses: Record<string, [string, string][]> = {
   "NextAuth": [
     [
       "Webcubator",
-      "Auth for 3 user types"
+      "Sign-in for the recruitment platform's 3 user types"
     ]
   ],
   "JWT": [
@@ -662,7 +691,7 @@ export const uses: Record<string, [string, string][]> = {
   "Firebase Auth": [
     [
       "LearnIT",
-      "ID tokens verified on every content request"
+      "ID tokens checked on every content request"
     ],
     [
       "PetuFit",
@@ -672,37 +701,27 @@ export const uses: Record<string, [string, string][]> = {
   "Role-based access": [
     [
       "Webcubator",
-      "Protected routes and a dashboard per role"
+      "Role-based routes and a server-rendered dashboard per role"
     ]
   ],
   "Playwright": [
     [
       "Sigma World",
-      "End-to-end tests on every pull request"
+      "End-to-end tests in GitHub Actions"
     ]
   ],
   "Vitest": [
     [
       "Sigma World",
-      "Unit tests in CI"
+      "Unit tests in GitHub Actions"
     ],
     [
       "LearnIT",
-      "874 checks on the curriculum"
+      "An 874-check validator for the curriculum"
     ]
   ],
-  "Jest": [
-    [
-      "Webcubator",
-      "Component and utility tests"
-    ]
-  ],
-  "React Testing Library": [
-    [
-      "Sigma World",
-      "Component tests that act like a user"
-    ]
-  ],
+  "Jest": [],
+  "React Testing Library": [],
   "Visual regression": [
     [
       "Sigma World",
@@ -712,13 +731,21 @@ export const uses: Record<string, [string, string][]> = {
   "Core Web Vitals": [
     [
       "So City",
-      "Improved FCP and LCP with an SSR rebuild"
+      "Improved FCP and LCP with a server-rendered rebuild"
+    ],
+    [
+      "Suzuki Digital",
+      "Faster media-heavy pages"
     ]
   ],
   "Lighthouse": [
     [
       "Webcubator",
-      "mtap to 90+ in all four categories"
+      "mtap above 90 in all four categories"
+    ],
+    [
+      "LearnIT",
+      "98 on mobile for the landing page"
     ]
   ],
   "SSR": [
@@ -728,7 +755,7 @@ export const uses: Record<string, [string, string][]> = {
     ],
     [
       "Webcubator",
-      "Server-rendered dashboards per role"
+      "A server-rendered dashboard per role"
     ]
   ],
   "Code splitting": [
@@ -738,7 +765,7 @@ export const uses: Record<string, [string, string][]> = {
     ],
     [
       "PetuFit",
-      "Pose detection loads only when opened"
+      "Pose detection loads only when it's opened"
     ]
   ],
   "Lazy loading": [
@@ -748,17 +775,21 @@ export const uses: Record<string, [string, string][]> = {
     ],
     [
       "Webcubator",
-      "Part of mtap's 90+ Lighthouse score"
+      "Part of mtap's 90+ Lighthouse scores"
+    ],
+    [
+      "PetuFit",
+      "MediaPipe loads only when it's needed"
     ]
   ],
   "Web Workers": [
     [
       "LearnIT",
-      "Runs learner code with a time limit"
+      "Runs learner code in a sandbox with a time limit"
     ],
     [
       "PetuFit",
-      "Offline search over ~1,900 foods"
+      "Offline search across about 1,900 foods"
     ]
   ],
   "PWAs": [
@@ -770,11 +801,11 @@ export const uses: Record<string, [string, string][]> = {
   "Accessibility": [
     [
       "Webcubator",
-      "90+ Lighthouse accessibility on mtap"
+      "mtap above 90 for accessibility in Lighthouse"
     ],
     [
       "LearnIT",
-      "Keyboard-first practice workspace"
+      "A keyboard-first practice workspace"
     ]
   ],
   "Multi-agent workflows": [
@@ -794,7 +825,7 @@ export const uses: Record<string, [string, string][]> = {
     ],
     [
       "Daily work",
-      "Scoped tasks with a written brief, reviewed diff by diff"
+      "Scoped tasks with a written brief, reviewed change by change"
     ]
   ],
   "Codex": [
@@ -806,23 +837,23 @@ export const uses: Record<string, [string, string][]> = {
   "Prompt & spec writing": [
     [
       "LearnIT",
-      "A written brief that set rules, quality bars and scope for every agent"
+      "A written brief that set the rules, quality bar and scope for every agent"
     ]
   ],
   "Research agents": [
     [
       "LearnIT",
-      "Parallel agents read primary sources on how big-tech interviews work"
+      "Agents that read primary sources on how frontend interviews work"
     ]
   ],
   "Gemini API": [
     [
       "PetuFit",
-      "An AI coach that proposes plans, with daily limits"
+      "An AI coach that proposes plans, and an AI food scanner"
     ],
     [
       "LearnIT",
-      "Hints with a fallback model and a timeout"
+      "Hints with a time limit and a written fallback"
     ]
   ],
   "Verification gates": [
@@ -852,13 +883,13 @@ export const uses: Record<string, [string, string][]> = {
   "Git": [
     [
       "Webcubator",
-      "Set up the team's branching workflow"
+      "Set up the team's Git workflow"
     ]
   ],
   "GitHub Actions": [
     [
       "Sigma World",
-      "Playwright and Vitest on every pull request"
+      "Playwright, visual regression and Vitest on every pull request"
     ]
   ],
   "Vite": [
@@ -870,25 +901,24 @@ export const uses: Record<string, [string, string][]> = {
   "Vercel": [
     [
       "LearnIT",
-      "Hosting on the free tier"
+      "Hosting"
+    ],
+    [
+      "Saanjali's Universe",
+      "Hosting"
     ]
   ],
   "Firebase": [
     [
       "PetuFit",
-      "Security rules so only the server writes health data, plus Functions that sync watches every 3 hours"
+      "Security rules so only the server writes health data"
     ],
     [
       "LearnIT",
       "Auth and Firestore"
     ]
   ],
-  "AWS S3": [
-    [
-      "Suzuki Digital",
-      "Media storage for the CMS"
-    ]
-  ]
+  "AWS S3": []
 };
 
 /** How I work with AI: I own the system and the decisions; AI speeds up the drafting. */
@@ -910,10 +940,6 @@ export const aiBuilt: { where: string; t: string; d: string }[] = [
   { where: "LearnIT hints", t: "Fails gracefully", d: "Hints never contain code. The model gets 8 seconds; if it's slow or missing, learners get the hand-written hint instead." },
   { where: "LearnIT curriculum", t: "Gated by tests", d: "Research agents, then my brief, then writer agents. Nothing went live until 874 checks passed: every solution passes its tests and every starter fails them." },
 ];
-export const aiStat: Stat = {
-  "v": "52 weeks",
-  "l": "of curriculum drafted by agents, every exercise proven by tests before it went live"
-};
 
 /** Three senior-level stories, shown as self-drawing blueprints in "How I work". Every line comes from the résumé. */
 export type CraftItem = { area: string; big: string; unit: string; sub: string; title: string; body: string; where: string[] };

@@ -3,8 +3,7 @@ import { useSyncExternalStore } from "react";
 import { isDark, onThemeChange, setTheme } from "@/lib/theme";
 
 /**
- * Light or dark. The first visit follows the device's setting; one tap switches to the other mode,
- * and that choice is remembered from then on.
+ * Light or dark. Light is the default; one tap switches to the other mode, and that choice is remembered.
  */
 export function ThemeToggle() {
   const dark = useSyncExternalStore(onThemeChange, isDark, () => false);

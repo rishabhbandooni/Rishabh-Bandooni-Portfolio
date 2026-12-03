@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import { prefersReducedMotion } from "@/lib/kit";
 
-/** A small button that appears only near the end of the page and takes you back to the top. */
+/** A small button that appears once you are past the middle of the page and takes you back to the top. */
 export function BackToTop() {
   const [show, setShow] = useState(false);
   useEffect(() => {
@@ -10,7 +10,7 @@ export function BackToTop() {
     const run = () => {
       raf = 0;
       const end = document.documentElement.scrollHeight - innerHeight;
-      setShow(scrollY > innerHeight && end - scrollY < innerHeight * 1.2);
+      setShow(end > 0 && scrollY > end * 0.5);
     };
     const onScroll = () => { if (!raf) raf = requestAnimationFrame(run); };
     addEventListener("scroll", onScroll, { passive: true });

@@ -16,7 +16,7 @@ const OUT: Record<string, Seg[][]> = {
     [{ t: "● ", c: "ok" }, { t: "Frontend at Sigma World, open to senior roles" }],
   ],
   work: [
-    [{ t: "petufit/   ", c: "bl" }, { t: "fitness and Indian food app, synced with 4 watch brands" }],
+    [{ t: "petufit/   ", c: "bl" }, { t: "fitness and nutrition app, synced with 4 watch brands" }],
     [{ t: "learnit/   ", c: "bl" }, { t: "52-week interview prep, answers locked on the server" }],
     [{ t: "saanjali/  ", c: "bl" }, { t: "a 3D solar system with a Moon built from NASA data" }],
     [{ t: "→ taking you to the work…", c: "mu" }],
@@ -54,7 +54,9 @@ export function Shell() {
     if (busy.current) return;
     busy.current = true;
     const cmd = raw.trim().toLowerCase().slice(0, 60);
-    const id = push([{ t: "$ ", c: "p" }], typed);
+    // Each command starts on a clean screen, so only its own output is shown
+    const id = next.current++;
+    setLines([{ id, segs: [{ t: "$ ", c: "p" }], typing: typed }]);
     if (typed) for (let k = 0; k <= cmd.length; k++) { patch(id, [{ t: "$ ", c: "p" }, { t: cmd.slice(0, k), c: "hl" }], true); await wait(55); }
     patch(id, [{ t: "$ ", c: "p" }, { t: cmd, c: "hl" }]);
     if (cmd === "clear") { setLines([]); busy.current = false; return; }

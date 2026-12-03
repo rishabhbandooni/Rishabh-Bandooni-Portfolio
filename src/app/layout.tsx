@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     siteName: profile.name,
     locale: "en_IN",
     title,
-    description: "Three products, the decisions behind them, and how to check them yourself.",
+    description: "Selected projects, the decisions behind them, and how to check them yourself.",
     images: [{
       url: "/portfolio-share.png",
       type: "image/png",
@@ -39,16 +39,13 @@ export const metadata: Metadata = {
       alt: "Rishabh Bandooni, Senior Frontend Engineer: I build interfaces people use every day. Screenshots of PetuFit and LearnIT.",
     }],
   },
-  twitter: { card: "summary_large_image", title, description: "Three products, the decisions behind them, and how to check them yourself." },
+  twitter: { card: "summary_large_image", title, description: "Selected projects, the decisions behind them, and how to check them yourself." },
   robots: { index: true, follow: true },
   formatDetection: { telephone: false },
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f5f6f3" },
-    { media: "(prefers-color-scheme: dark)", color: "#14170f" },
-  ],
+  themeColor: "#f5f6f3",
 };
 
 // Structured data so search engines know who the site is about

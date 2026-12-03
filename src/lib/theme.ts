@@ -1,4 +1,4 @@
-// Theme: follows the device until the visitor picks light or dark; the choice lives on <html data-theme> and in localStorage.
+// Theme: light by default. A visitor can switch to dark; the choice lives on <html data-theme> and in localStorage.
 export type Theme = "system" | "light" | "dark";
 export const THEME_KEY = "theme";
 const EVENT = "themechange";
@@ -9,8 +9,7 @@ export const storedTheme = (): Theme => {
 
 /** Whether the page is showing dark colours right now. */
 export const isDark = () => {
-  const t = document.documentElement.dataset.theme;
-  return t === "dark" || (t !== "light" && matchMedia("(prefers-color-scheme: dark)").matches);
+  return document.documentElement.dataset.theme === "dark";
 };
 
 export function setTheme(t: Theme) {
@@ -20,12 +19,10 @@ export function setTheme(t: Theme) {
   dispatchEvent(new Event(EVENT));
 }
 
-/** Calls back when the theme changes, whether by the switch or by the system setting. */
+/** Calls back when the visitor switches the theme. */
 export function onThemeChange(cb: () => void) {
-  const mq = matchMedia("(prefers-color-scheme: dark)");
-  mq.addEventListener("change", cb);
   addEventListener(EVENT, cb);
-  return () => { mq.removeEventListener("change", cb); removeEventListener(EVENT, cb); };
+  return () => removeEventListener(EVENT, cb);
 }
 
 /** Runs in <head> before the first paint, so a saved theme never flashes. */
