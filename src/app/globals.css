@@ -121,7 +121,8 @@ img { max-width: 100%; }
 @media (max-width: 560px) { .shell { font-size: 12.5px; border-radius: 16px; } .sh-body { height: 220px; padding: 12px 14px; } .sh-form { padding: 8px 14px 10px; }
   .sh-form input { font-size: 16px; } .sh-cmds { padding: 0 14px 14px; } .sh-cmds button { min-height: 36px; padding: 6px 12px; } }
 .hero .eb { font-weight: 600; font-size: 15px; color: var(--ink2); }
-.hero .hi { color: var(--acc); font-weight: 650; }
+/* The key line: set apart in the accent colour and heavier weight */
+.hero .hi { color: var(--acc); font-weight: 700; }
 .hero h1 { font-family: var(--disp); font-size: clamp(38px, 3.9vw, 58px); line-height: 1.02; letter-spacing: -.04em; font-weight: 800; max-width: 17ch; }
 .hero h1 em { font-style: normal; color: var(--acc); }
 .nw { white-space: nowrap; }
