@@ -33,10 +33,10 @@ export default function Home() {
           <div className="hero-l">
             <div className="in-head">
               <h1>I build interfaces <br />people use <em className="nw">every day.</em></h1>
+              <span className="chip"><i />Senior Frontend Developer at Sigma World</span>
             </div>
             <div className="in-desc">
               <p>{profile.intro.split("Frontend is more than layout to me.")[0]}<strong className="hi">Frontend is more than layout to me.</strong>{profile.intro.split("Frontend is more than layout to me.")[1]}</p>
-              <span className="chip"><i />Senior Frontend Developer at Sigma World</span>
             </div>
             <div className="row in-cta">
               <a className="btn accent" href="/resume.pdf">Resume</a>
