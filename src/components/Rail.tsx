@@ -12,9 +12,19 @@ export function Rail({ sections }: { sections: Section[] }) {
   const track = useRef<HTMLDivElement>(null);
   const knob = useRef<HTMLSpanElement>(null);
   const [active, setActive] = useState(0);
-  const st = useRef({ y: 0, dragging: false, y0: 0, anim: null as SpringHandle | null, vt: tracker() });
+  const [away, setAway] = useState(false);
+  const st = useRef({ y: 0, dragging: false, y0: 0, anim: null as SpringHandle | null, vt: tracker(), lastY: 0, acc: 0, lock: false, t: 0 });
+
+  // A tap on the dock scrolls the page; hold the dock in place until that scroll settles
+  const hold = (ms: number) => {
+    const s = st.current;
+    s.lock = true; s.acc = 0;
+    clearTimeout(s.t);
+    s.t = window.setTimeout(() => { s.lock = false; }, ms);
+  };
 
   const go = (i: number) => {
+    hold(200);
     const el = document.getElementById(sections[i].id);
     el?.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth" });
   };
@@ -33,6 +43,16 @@ export function Rail({ sections }: { sections: Section[] }) {
       const f = r && i < els.length - 1 ? Math.min(1, Math.max(0, (mid - r.top) / r.height)) : 0;
       if (!s.dragging && track.current) setK(((i + f) / (els.length - 1)) * track.current.clientHeight);
       setActive(i);
+
+      // Dock: slide away while scrolling down, come back on the way up, near the top or at the end
+      const max = document.documentElement.scrollHeight - innerHeight;
+      const y = Math.min(Math.max(scrollY, 0), max);
+      const dy = y - s.lastY;
+      s.lastY = y;
+      if (s.lock) { if (dy) hold(150); return; }
+      s.acc = dy * s.acc > 0 ? s.acc + dy : dy;
+      if (y < 80 || y > max - 40 || s.acc < -24) setAway(false);
+      else if (s.acc > 24) setAway(true);
     };
     const onScroll = () => { if (!raf) raf = requestAnimationFrame(sync); };
     addEventListener("scroll", onScroll, { passive: true });
@@ -68,6 +88,7 @@ export function Rail({ sections }: { sections: Section[] }) {
       k.removeEventListener("pointerup", up);
       k.removeEventListener("pointercancel", up);
       cancelAnimationFrame(raf);
+      clearTimeout(s.t);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [sections]);
@@ -89,7 +110,7 @@ export function Rail({ sections }: { sections: Section[] }) {
             aria-valuenow={active + 1} aria-valuetext={sections[active].name} onKeyDown={onKey} />
         </div>
       </nav>
-      <nav className="dock" aria-label="Sections">
+      <nav className={`dock${away ? " away" : ""}`} aria-label="Sections">
         <span className="now" aria-live="polite">{sections[active].name}</span>
         {sections.map((s, i) => (
           <button key={s.id} type="button" className={i === active ? "on" : ""} onClick={() => go(i)} aria-label={s.name} aria-current={i === active ? "true" : undefined}><i /></button>

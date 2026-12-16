@@ -89,6 +89,11 @@ img { max-width: 100%; }
 .dock button { width: 28px; height: 28px; border: 0; background: none; padding: 0; display: grid; place-items: center; cursor: pointer; border-radius: 50%; }
 .dock button i { width: 7px; height: 7px; border-radius: 50%; background: var(--line); transition: background .25s, transform .3s var(--ease); }
 .dock button.on i { background: var(--acc); transform: scale(1.4); }
+/* Slides out of the way while you scroll down, back in when you scroll up */
+.dock { transition: translate 380ms var(--out), opacity 240ms ease-out; }
+.dock.away { translate: -50% calc(100% + 24px); opacity: 0; pointer-events: none; transition: translate 260ms cubic-bezier(.4, 0, 1, 1), opacity 200ms ease-in 60ms; }
+.dock:has(:focus-visible) { translate: -50% 0; opacity: 1; pointer-events: auto; }
+@media (prefers-reduced-motion: reduce) { .dock, .dock.away { translate: -50% 0; transition: opacity 200ms; } }
 @media (min-width: 1200px) { .dock { display: none; } }
 
 /* Hero */
