@@ -4,38 +4,17 @@ import { prefersReducedMotion, project, rubber, spring, tracker, type SpringHand
 
 export type Section = { id: string; name: string };
 
-/** The dock only has room for the places people jump to */
-const DOCK = ["work", "experience", "skills", "contact"];
-
 /**
- * A reading rail on the left (wide screens) and a dock at the bottom (smaller screens).
+ * A reading rail on the left (wide screens only).
  * The dot follows your place; drag it and let go, and it lands on the section the flick points at.
  */
 export function Rail({ sections }: { sections: Section[] }) {
   const track = useRef<HTMLDivElement>(null);
   const knob = useRef<HTMLSpanElement>(null);
   const [active, setActive] = useState(0);
-  const [away, setAway] = useState(true);
-  const st = useRef({ y: 0, dragging: false, y0: 0, anim: null as SpringHandle | null, vt: tracker(), lastY: 0, acc: 0, lock: false, t: 0, idle: 0 });
-
-  // A tap on the dock scrolls the page; hold the dock in place until that scroll settles
-  const hold = (ms: number) => {
-    const s = st.current;
-    s.lock = true; s.acc = 0;
-    clearTimeout(s.t);
-    s.t = window.setTimeout(() => { s.lock = false; }, ms);
-  };
-
-  // Show the dock, then tuck it away once the page has been still for a moment
-  const show = () => {
-    const s = st.current;
-    setAway(false);
-    clearTimeout(s.idle);
-    s.idle = window.setTimeout(() => setAway(true), 2500);
-  };
+  const st = useRef({ y: 0, dragging: false, y0: 0, anim: null as SpringHandle | null, vt: tracker() });
 
   const go = (i: number) => {
-    hold(200);
     const el = document.getElementById(sections[i].id);
     el?.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth" });
   };
@@ -54,18 +33,6 @@ export function Rail({ sections }: { sections: Section[] }) {
       const f = r && i < els.length - 1 ? Math.min(1, Math.max(0, (mid - r.top) / r.height)) : 0;
       if (!s.dragging && track.current) setK(((i + f) / (els.length - 1)) * track.current.clientHeight);
       setActive(i);
-
-      // Dock: hidden on the landing screen and while scrolling down; back on the way up, and it stays at the end
-      const max = document.documentElement.scrollHeight - innerHeight;
-      const y = Math.min(Math.max(scrollY, 0), max);
-      const dy = y - s.lastY;
-      s.lastY = y;
-      if (i === 0) { s.acc = 0; clearTimeout(s.idle); setAway(true); return; }
-      if (y > max - 40) { clearTimeout(s.idle); setAway(false); return; }
-      if (s.lock) { if (dy) { hold(150); show(); } return; }
-      s.acc = dy * s.acc > 0 ? s.acc + dy : dy;
-      if (s.acc < -24) show();
-      else if (s.acc > 24) { clearTimeout(s.idle); setAway(true); }
     };
     const onScroll = () => { if (!raf) raf = requestAnimationFrame(sync); };
     addEventListener("scroll", onScroll, { passive: true });
@@ -101,8 +68,6 @@ export function Rail({ sections }: { sections: Section[] }) {
       k.removeEventListener("pointerup", up);
       k.removeEventListener("pointercancel", up);
       cancelAnimationFrame(raf);
-      clearTimeout(s.t);
-      clearTimeout(s.idle);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [sections]);
@@ -113,22 +78,15 @@ export function Rail({ sections }: { sections: Section[] }) {
   };
 
   return (
-    <>
-      <nav className="rail" aria-label="Sections">
-        <div className="track" ref={track}>
-          {sections.map((s, i) => (
-            <button key={s.id} type="button" className={`mark${i === active ? " on" : ""}`} style={{ top: `${(i / (sections.length - 1)) * 100}%` }}
-              onClick={() => go(i)} aria-current={i === active ? "true" : undefined}>{s.name}</button>
-          ))}
-          <span className="knob" ref={knob} role="slider" tabIndex={0} aria-label="Section" aria-valuemin={1} aria-valuemax={sections.length}
-            aria-valuenow={active + 1} aria-valuetext={sections[active].name} onKeyDown={onKey} />
-        </div>
-      </nav>
-      <nav className={`dock${away ? " away" : ""}`} aria-label="Sections">
-        {sections.map((s, i) => DOCK.includes(s.id) && (
-          <button key={s.id} type="button" className={i === active ? "on" : ""} onClick={() => { show(); go(i); }} aria-current={i === active ? "true" : undefined}>{s.name}</button>
+    <nav className="rail" aria-label="Sections">
+      <div className="track" ref={track}>
+        {sections.map((s, i) => (
+          <button key={s.id} type="button" className={`mark${i === active ? " on" : ""}`} style={{ top: `${(i / (sections.length - 1)) * 100}%` }}
+            onClick={() => go(i)} aria-current={i === active ? "true" : undefined}>{s.name}</button>
         ))}
-      </nav>
-    </>
+        <span className="knob" ref={knob} role="slider" tabIndex={0} aria-label="Section" aria-valuemin={1} aria-valuemax={sections.length}
+          aria-valuenow={active + 1} aria-valuetext={sections[active].name} onKeyDown={onKey} />
+      </div>
+    </nav>
   );
 }

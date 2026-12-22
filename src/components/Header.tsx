@@ -1,20 +1,24 @@
 "use client";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ThemeToggle } from "./ThemeToggle";
 
 type State = "top" | "hidden" | "mono";
 const MOBILE = "(max-width: 860px)";
 const TOP = 64; // within this many px of the top, the full name shows
 const THRESHOLD = 8; // ignore scroll jitter smaller than this
+const MENU = [["work", "Work"], ["experience", "Experience"], ["skills", "Skills"], ["contact", "Contact"]];
 
 /**
  * Desktop: name and theme switch stay pinned top left, as before.
  * Mobile: the full name sits top left and the switch top right (the switch scrolls away with the page).
  * Scrolling down fades the name out; scrolling up brings back a compact "RB"; the top restores the full name.
+ * Below 1200px, where the reading rail is hidden, a menu button opens a full-screen list of sections.
  */
 export function Header({ name }: { name: string }) {
   const [state, setState] = useState<State>("top");
+  const menu = useRef<HTMLDialogElement>(null);
+  const close = () => menu.current?.close();
 
   useEffect(() => {
     const mq = matchMedia(MOBILE);
@@ -42,6 +46,15 @@ export function Header({ name }: { name: string }) {
       <Link className="name" href="/#top" aria-hidden={fullHidden || undefined} tabIndex={fullHidden ? -1 : undefined}>{name}</Link>
       <Link className="monogram" href="/#top" aria-label={`${name}, back to top`} aria-hidden={state !== "mono" || undefined} tabIndex={state === "mono" ? undefined : -1}>RB</Link>
       <ThemeToggle />
+      <button type="button" className="burger" aria-label="Open menu" aria-haspopup="dialog" onClick={() => menu.current?.showModal()} />
+      <dialog className="menu" ref={menu} aria-label="Menu">
+        <b>{name}</b>
+        <button type="button" className="burger x" aria-label="Close menu" onClick={close} />
+        <nav aria-label="Sections">
+          {MENU.map(([id, label]) => <Link key={id} href={`/#${id}`} onClick={close}>{label}</Link>)}
+        </nav>
+        <a href="/Rishabh_Bandooni_Resume.pdf"><span>Resume</span> ↗</a>
+      </dialog>
     </div>
   );
 }

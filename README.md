@@ -101,13 +101,13 @@ src/
     home.css              the project stage and homepage spacing
     globals.css           shared styles, including the section colour "worlds"
   components/
-    Rail.tsx              reading rail (desktop) and dock (mobile)
+    Rail.tsx              reading rail (desktop)
     World.tsx             blends the page colours by scroll position
     ThemeToggle.tsx       System / Light / Dark switch
     Reach.tsx             the hero computer, arm and hand
     StackChips.tsx        the stack chips in the hero
     Craft.tsx             "How I work": lit sentence and the self-drawing blueprints
-    Header.tsx            name, RB monogram and theme switch
+    Header.tsx            name, RB monogram, theme switch and section menu
     BackToTop.tsx         back-to-top button near the end of the page
     Stage.tsx             the project stage: three projects, one visual at a time
     CaseContent.tsx       the case study itself
@@ -125,9 +125,9 @@ src/
 public/
   portfolio-share.png     Open Graph share card
   work/                   project screenshots
-  resume.pdf              the résumé linked from the site
+  Rishabh_Bandooni_Resume.pdf  the résumé linked from the site
 resume/
-  resume.html             résumé source (print to PDF)
+  resume.html             an older version of the résumé
 ```
 
 **To change any text, edit `src/data/site.ts`.** The page, the case studies and the skill cards all read from it.
@@ -151,12 +151,7 @@ npm start        # serve the production build
 
 ### Update the résumé PDF
 
-`resume/resume.html` is the source. Print it to PDF with headless Chrome, then copy it to `public/` so the site serves the new version:
-
-```bash
-google-chrome --headless=new --no-pdf-header-footer --print-to-pdf=resume/Rishabh_Bandooni_Resume.pdf resume/resume.html
-cp resume/Rishabh_Bandooni_Resume.pdf public/resume.pdf
-```
+Replace `public/Rishabh_Bandooni_Resume.pdf` with the new file, keeping the name. `/resume.pdf` redirects to it. `resume/resume.html` is an older version, so don't print from it.
 
 ---
 
