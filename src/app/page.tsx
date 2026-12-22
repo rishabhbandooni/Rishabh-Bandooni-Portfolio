@@ -1,4 +1,3 @@
-import { Suspense } from "react";
 import { craft, experience, profile, projects, skills, uses } from "@/data/site";
 import { Craft } from "@/components/Craft";
 import { CopyEmail } from "@/components/CopyEmail";
@@ -21,10 +20,11 @@ const SECTIONS: Section[] = [
   { id: "contact", name: "Contact" },
 ];
 
+/** No Suspense around the sections: they would stream in late and move the page under links like /#skills. */
 export default function Home() {
   return (
     <>
-      <Suspense fallback={null}><Rail sections={SECTIONS} /></Suspense>
+      <Rail sections={SECTIONS} />
 
       <main id="main" tabIndex={-1} className="home">
         <section id="top" data-w="home" className="hero wrap">
@@ -39,25 +39,25 @@ export default function Home() {
             </div>
             <StackChips />
           </div>
-          <Suspense fallback={null}><Reach /></Suspense>
+          <Reach />
         </section>
 
         <section id="work" className="sec">
           <div className="wrap" data-enter>
             <div className="head" data-w={projects[0].slug}><div><span className="kick mono">Selected work</span><h2>What I build after work</h2></div></div>
-            <Suspense fallback={null}><Stage projects={projects} /></Suspense>
+            <Stage projects={projects} />
           </div>
         </section>
 
         <section id="experience" data-w="exp" className="sec">
           <div className="wrap" data-enter>
             <div className="head"><div><span className="kick mono">Experience</span><h2>Where I&rsquo;ve worked</h2></div></div>
-            <Suspense fallback={null}><Timeline jobs={experience.map((j) => ({ ...j, points: j.points.slice(0, 3) }))} /></Suspense>
+            <Timeline jobs={experience.map((j) => ({ ...j, points: j.points.slice(0, 3) }))} />
           </div>
         </section>
 
         <section id="craft" data-w="care" className="craft">
-          <Suspense fallback={null}><Craft belief={profile.belief} items={craft} /></Suspense>
+          <Craft belief={profile.belief} items={craft} />
         </section>
 
         <section id="skills" data-w="skills" className="sec">
@@ -66,7 +66,7 @@ export default function Home() {
               <div><span className="kick mono">Skills</span><h2>What I&rsquo;m good with</h2></div>
               <p>Tap any skill to see where I used it, at work or in my own projects.</p>
             </div>
-            <Suspense fallback={null}><Skills skills={skills} uses={uses} /></Suspense>
+            <Skills skills={skills} uses={uses} />
           </div>
         </section>
 
@@ -77,7 +77,7 @@ export default function Home() {
             <p className="lead">I&rsquo;m based in Delhi NCR and open to senior frontend roles across India.</p>
             <div className="mailrow">
               <a className="mail" href={`mailto:${profile.email}`}>{profile.email}</a>
-              <Suspense fallback={null}><CopyEmail email={profile.email} /></Suspense>
+              <CopyEmail email={profile.email} />
             </div>
             <div className="links">
               <a href={profile.links.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
@@ -89,8 +89,8 @@ export default function Home() {
         </section>
       </main>
 
-      <Suspense fallback={null}><World /></Suspense>
-      <Suspense fallback={null}><Reveal /></Suspense>
+      <World />
+      <Reveal />
     </>
   );
 }
