@@ -27,7 +27,7 @@ export const profile = {
     "linkedin": "https://www.linkedin.com/in/rishabh-bandooni"
   },
   "headline": "I build interfaces people use every day, and the apps I wish already existed.",
-  "intro": "5+ years building with React, Next.js and TypeScript. Frontend is more than layout to me: I care how it feels to use.",
+  "intro": "5+ years with React, Next.js and TypeScript, across multi-brand products, car websites and hiring platforms.",
   "now": "Frontend at Sigma World",
   "belief": "I care about fast load times, reliable state management and accessible interfaces."
 };
@@ -79,10 +79,10 @@ export const projects: Project[] = [
       }
     ],
     "tall": true,
-    "line": "Training and nutrition all in one app: log workouts and meals, sync four watch brands, and get a daily recommendation on how hard to train.",
+    "line": "Training and nutrition all in one app: log workouts and meals, sync Garmin and Google (Fitbit), and get a daily recommendation on how hard to train.",
     "hook": "Reads sleep and heart-rate data from your watch each morning and recommends whether to train, go lighter or rest.",
     "summary": "Workout logging, meal tracking and smartwatch data all in one app, with a daily recommendation on whether to train, go lighter or rest.",
-    "built": "Built on the open-source openGym tracker. I made the home screen, cards and the simple and detailed views fully data-driven, added notifications, and added sync with Garmin, Apple Watch, Fitbit and Pixel Watch. Sleep, heart rate, HRV and steps feed a morning recommendation: train as planned, go lighter or rest.",
+    "built": "Built on the open-source openGym tracker. I made the home screen, cards and the simple and detailed views fully data-driven, added notifications, and added sync with Garmin and Google (Fitbit). Sleep, heart rate, HRV and steps feed a morning recommendation: train as planned, go lighter or rest.",
     "features": [
       {
         "t": "Fast workout logging",
@@ -144,7 +144,7 @@ export const projects: Project[] = [
       },
       {
         "q": "Health data protected at rest",
-        "a": "Garmin keys and Google tokens are encrypted with AES-256-GCM before they are stored, and the Apple Health key is kept only as a SHA-256 hash. Security rules let you read your own health data, but only the server can write it. Google sign-in uses a one-time state that expires in ten minutes, and every reading is range-checked, so an invalid value is discarded instead of saved.",
+        "a": "Garmin keys and Google tokens are encrypted with AES-256-GCM before they are stored. Security rules let you read your own health data, but only the server can write it. Google sign-in uses a one-time state that expires in ten minutes, and every reading is range-checked, so an invalid value is discarded instead of saved.",
         "gain": "A leaked database dump contains no usable keys",
         "cost": "Rotating the master secret means reconnecting each watch"
       },
@@ -169,8 +169,8 @@ export const projects: Project[] = [
         "l": "foods, searchable offline"
       },
       {
-        "v": "4",
-        "l": "watch brands synced: Garmin, Apple, Fitbit, Pixel"
+        "v": "2",
+        "l": "health platforms synced: Garmin and Google (Fitbit)"
       },
       {
         "v": "₹0",
@@ -450,7 +450,7 @@ export const experience: Job[] = [
       "Built real-time live chat on Socket.IO: typing indicators, status updates, automatic reconnection and one merged message history.",
       "Built wallet, KYC and lottery flows (mobile-money deposits and withdrawals, document upload, number picking, results) on TypeScript types generated from the OpenAPI spec.",
       "Added a support ticketing module with threaded replies, filters, search and server-side pagination.",
-      "Added 5 languages with next-intl. Maintain Playwright, visual-regression and Vitest suites that run on every pull request."
+      "Added 5 languages with next-intl. Maintain visual-regression and Vitest suites that run on every pull request."
     ]
   },
   {
@@ -535,7 +535,6 @@ export const skills: SkillGroup[] = [
   {
     "t": "Testing",
     "d": [
-      "Playwright",
       "Vitest",
       "Jest",
       "React Testing Library",
@@ -778,12 +777,6 @@ export const uses: Record<string, [string, string][]> = {
       "Role-based routes and a server-rendered dashboard per role"
     ]
   ],
-  "Playwright": [
-    [
-      "Sigma World",
-      "End-to-end tests in GitHub Actions"
-    ]
-  ],
   "Vitest": [
     [
       "Sigma World",
@@ -963,7 +956,7 @@ export const uses: Record<string, [string, string][]> = {
   "GitHub Actions": [
     [
       "Sigma World",
-      "Playwright, visual regression and Vitest on every pull request"
+      "Visual regression and Vitest on every pull request"
     ]
   ],
   "Vite": [
@@ -1004,7 +997,7 @@ export const craft: CraftItem[] = [
     body: "A redesign for one brand ships without touching the others.",
   },
   {
-    area: "Quality", big: "Every", unit: "pull request", sub: "Playwright · visual regression · Vitest",
+    area: "Quality", big: "Every", unit: "pull request", sub: "visual regression · Vitest",
     title: "Every pull request proves itself",
     body: "A broken layout is caught before it merges.",
   },

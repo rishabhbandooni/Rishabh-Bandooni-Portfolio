@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import { Dela_Gothic_One, Hanken_Grotesk, IBM_Plex_Mono } from "next/font/google";
+import { Hanken_Grotesk, IBM_Plex_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { profile } from "@/data/site";
 import { SITE_URL } from "@/lib/url";
@@ -11,8 +12,8 @@ import { BackToTop } from "@/components/BackToTop";
 const hanken = Hanken_Grotesk({ subsets: ["latin"], variable: "--font-hanken", display: "swap" });
 // Labels only, never in the first screen's headline: load it without competing with the headline font
 const plex = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-plex", display: "swap", preload: false });
-// The hero headline only
-const dela = Dela_Gothic_One({ subsets: ["latin"], weight: "400", variable: "--font-dela", display: "swap" });
+// Dela Gothic One, for the hero headline and the menu. A local Latin-only file: the Google version adds 120+ @font-face rules for Japanese
+const dela = localFont({ src: "./fonts/dela-gothic-one-latin.woff2", weight: "400", variable: "--font-dela", display: "swap" });
 
 const title = `${profile.name}: ${profile.role}`;
 const description = "Senior frontend engineer with 5+ years of React, Next.js and TypeScript. Case studies on PetuFit, LearnIT and Saanjali's Universe: the decisions, what they cost, and how to check them.";

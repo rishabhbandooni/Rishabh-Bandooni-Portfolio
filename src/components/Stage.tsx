@@ -6,7 +6,7 @@ import type { Project } from "@/data/site";
 import { prefersReducedMotion } from "@/lib/kit";
 
 const COPY: Record<string, { line: string; stat: [string, string]; cta: string }> = {
-  petufit: { line: "Tells you whether to train, go lighter or rest.", stat: ["4", "watch brands synced"], cta: "Try it live" },
+  petufit: { line: "Tells you whether to train, go lighter or rest.", stat: ["Syncs", "with Garmin and Google (Fitbit)"], cta: "Try it live" },
   learnit: { line: "Practise interviews with real tests in your browser.", stat: ["52", "weeks of practice"], cta: "Try it live" },
   saanjali: { line: "A 3D solar system made as a birthday gift.", stat: ["NASA data", "shapes the Moon's surface"], cta: "Explore it" },
 };

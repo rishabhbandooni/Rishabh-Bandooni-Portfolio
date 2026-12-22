@@ -42,8 +42,8 @@ The button next to my name switches the theme: **System** (the default, follows 
 
 **PetuFit**, a fitness and Indian food app (React 19, Vite, Firebase, Gemini, MediaPipe)
 - About 1,900 Indian foods searchable offline in a web worker, understanding words like *dahi*, *doodh* and *chawal*.
-- Syncs Garmin, Apple Watch, Fitbit and Pixel Watch, and turns sleep, heart rate and HRV into a morning verdict: train as planned, go lighter, or rest.
-- Health data is locked down. Tokens are encrypted with AES-256-GCM, the Apple Health key is stored only as a hash, phones can't write health data, and every reading is range-checked.
+- Syncs Garmin and Google (Fitbit), and turns sleep, heart rate and HRV into a morning verdict: train as planned, go lighter, or rest.
+- Health data is locked down. Tokens are encrypted with AES-256-GCM, phones can't write health data, and every reading is range-checked.
 - An AI coach that proposes plans you approve. Form checks stay on the device. ₹0 a month to run.
 
 **LearnIT**, a 52-week frontend interview-prep platform (Next.js 16, TypeScript, Firebase)

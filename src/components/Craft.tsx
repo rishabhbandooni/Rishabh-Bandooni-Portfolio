@@ -70,12 +70,12 @@ function Diagram({ i }: { i: number }) {
     </svg>
   );
   if (i === 1) return (
-    <svg viewBox="0 0 420 240" role="img" aria-label="A pull request passes Vitest, end-to-end and visual checks before merging">
+    <svg viewBox="0 0 420 240" role="img" aria-label="A pull request passes Vitest and visual checks before merging">
       <path className="ln" d="M30 120 H 390" style={d(0.1, 360)} />
-      {["PR", "Vitest", "E2E", "Visual", "Merge"].map((l, k) => (
+      {["PR", "Vitest", "Visual", "Merge"].map((l, k) => (
         <g key={l}>
-          <circle className="bx" cx={30 + k * 90} cy="120" r="20" style={d(0.2 + k * 0.15)} />
-          <text x={30 + k * 90} y={k % 2 ? 168 : 82} textAnchor="middle" style={d(0.4 + k * 0.15)}>{l}</text>
+          <circle className="bx" cx={30 + k * 120} cy="120" r="20" style={d(0.2 + k * 0.15)} />
+          <text x={30 + k * 120} y={k % 2 ? 168 : 82} textAnchor="middle" style={d(0.4 + k * 0.15)}>{l}</text>
         </g>
       ))}
       <circle className="dot" r="6" style={{ offsetPath: "path('M30 120 H 390')" }} />

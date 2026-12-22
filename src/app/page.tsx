@@ -35,7 +35,7 @@ export default function Home() {
               <a className="cv" href="/Rishabh_Bandooni_Resume.pdf"><span>Resume</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></a>
             </div>
             <div className="in-desc">
-              <p>{profile.intro.split("Frontend is more than layout to me:")[0]}<strong className="hi">Frontend is more than layout to me:</strong>{profile.intro.split("Frontend is more than layout to me:")[1]}</p>
+              <p>{profile.intro}</p>
             </div>
             <StackChips />
           </div>
