@@ -1,6 +1,6 @@
 "use client";
 
-const STACK = ["React", "Next.js", "TypeScript", "Playwright", "Socket.IO", "React Three Fiber", "Zustand"];
+const STACK = ["React", "Next.js", "TypeScript", "React Three Fiber"];
 
 /** The main stack under the headline. A chip jumps to that note in Skills and opens where I used it. */
 export function StackChips() {

@@ -62,11 +62,12 @@ export function Reach() {
   useEffect(() => {
     if (prefersReducedMotion()) return;
     const el = box.current!, card = document.querySelector<HTMLElement>("#work .stage"), head = document.querySelector<HTMLElement>("#work .head");
-    const resume = document.querySelector<HTMLElement>(".hero .btn.accent")!;
+    const resume = document.querySelector<HTMLElement>(".hero .cv")!;
     const [lines, handAt] = [[...trip.current!.querySelectorAll<SVGPathElement>(":scope > path")], trip.current!.querySelector(".tip-hand")!];
     let raf = 0, dist = 0, end = 1, landed = false;
     const frame = () => {
       raf = 0;
+      if (!reach.current) return; // leaving for a case study: the drawing is already gone
       const p = Math.min(1, Math.max(0, scrollY / end));
       reach.current!.style.transform = `translateY(${p * dist}px)`;
       if (p === 1 && !landed && wide()) {
@@ -182,7 +183,7 @@ export function Reach() {
               {[[136, 92], [180, 86], [330, 94], [368, 118], [130, 200], [366, 226], [160, 236]].map(([x, y]) => <circle key={x} cx={x} cy={y} r="2" fill="#fff" />)}</g>}
           </g>
           <rect x="112" y="72" width="276" height="196" rx="20" fill="none" className="ln" />
-          <path d="M104 318h76" className="ln slot" /><text x="312" y="325" className="mark-rb">RB-99</text><circle cx="392" cy="318" r="7" className="led" />
+          <path d="M104 318h76" className="ln slot" /><text x="312" y="325" className="mark-rb">RB-96</text><circle cx="392" cy="318" r="7" className="led" />
           <path d="M92 398H404Q414 398 418 407L444 452Q450 466 434 466H62Q46 466 52 452L78 407Q82 398 92 398Z" className="body ln" />
           {[0, 1, 2].map((r) => Array.from({ length: 10 }, (_, i) => <rect key={`${r}${i}`} x={98 - r * 7 + i * (31 + r * 1.4)} y={408 + r * 17} width={25 + r} height="12" rx="4" className="key" />))}
         </g>
