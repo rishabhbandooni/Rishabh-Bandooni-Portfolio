@@ -34,7 +34,7 @@ The button next to my name switches the theme: **System** (the default, follows 
 - **Back to top:** a small button appears only near the end of the page.
 - **Sections:** each section's content fades up once as it comes into view, with ordinary native scrolling throughout (no snapping or scroll locking).
 - **Wide screens:** a reading rail on the left. The dot follows your place, and you can drag it (it rubber-bands at the ends and lands where a flick points) or click a label.
-- **Phones and tablets:** the rail becomes a small dock at the bottom.
+- **Phones and tablets:** the rail becomes a small menu at the bottom: Work, Experience, Skills and Contact. It stays hidden on the landing screen, slides in when you scroll up and tucks away when you stop.
 
 ---
 
