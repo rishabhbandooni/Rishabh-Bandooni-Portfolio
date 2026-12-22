@@ -11,7 +11,7 @@ const MENU = [["work", "Work"], ["experience", "Experience"], ["skills", "Skills
 
 /**
  * Desktop: name and theme switch stay pinned top left, as before.
- * Mobile: the full name sits top left and the switch top right (the switch scrolls away with the page).
+ * Mobile: the full name sits top left and the switch top right (the switch scrolls away with the page). On phones the switch is in the menu.
  * Scrolling down fades the name out; scrolling up brings back a compact "RB"; the top restores the full name.
  * Below 1200px, where the reading rail is hidden, a menu button opens a full-screen list of sections.
  */
@@ -49,6 +49,7 @@ export function Header({ name }: { name: string }) {
       <button type="button" className="burger" aria-label="Open menu" aria-haspopup="dialog" onClick={() => menu.current?.showModal()} />
       <dialog className="menu" ref={menu} aria-label="Menu">
         <b>{name}</b>
+        <ThemeToggle />
         <button type="button" className="burger x" aria-label="Close menu" onClick={close} />
         <nav aria-label="Sections">
           {MENU.map(([id, label]) => <Link key={id} href={`/#${id}`} onClick={close}>{label}</Link>)}
