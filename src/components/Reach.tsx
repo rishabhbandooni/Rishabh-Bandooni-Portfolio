@@ -61,7 +61,7 @@ export function Reach() {
 
   useEffect(() => {
     if (prefersReducedMotion()) return;
-    const el = box.current!, card = document.querySelector<HTMLElement>("#work .wc"), head = document.querySelector<HTMLElement>("#work .head");
+    const el = box.current!, card = document.querySelector<HTMLElement>("#work .stage"), head = document.querySelector<HTMLElement>("#work .head");
     const resume = document.querySelector<HTMLElement>(".hero .btn.accent")!;
     const [lines, handAt] = [[...trip.current!.querySelectorAll<SVGPathElement>(":scope > path")], trip.current!.querySelector(".tip-hand")!];
     let raf = 0, dist = 0, end = 1, landed = false;
@@ -71,6 +71,7 @@ export function Reach() {
       reach.current!.style.transform = `translateY(${p * dist}px)`;
       if (p === 1 && !landed && wide()) {
         bounce();
+        card?.dispatchEvent(new Event("reach-tap"));
         card?.animate({ translate: ["0 0", "0 7px", "0 -2px", "0 0"] }, { duration: 520, delay: 160, easing: "ease-out" });
       }
       landed = p === 1;

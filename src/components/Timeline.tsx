@@ -4,12 +4,11 @@ import type { Job } from "@/data/site";
 
 /**
  * Jobs on a timeline whose line fills in as you read. Each role shows the company with its dates, the role and
- * the place; opening it shows the summary and what I built there. The newest role starts open.
+ * the place; opening it shows the summary and what I built there. They all start closed.
  */
 export function Timeline({ jobs }: { jobs: Job[] }) {
   const ref = useRef<HTMLDivElement>(null);
-  // The newest role starts open; the rest start closed
-  const [open, setOpen] = useState<Record<string, boolean>>(() => (jobs[0] ? { [jobs[0].company]: true } : {}));
+  const [open, setOpen] = useState<Record<string, boolean>>({});
   const bar = useRef<HTMLSpanElement>(null);
   // The line fills as the timeline passes the 70% mark of the screen. It follows the same spring the animation library
   // used (stiffness 140, damping 30), so it keeps its momentum and re-targets smoothly as you scroll in either direction.

@@ -4,7 +4,7 @@ import type { CraftItem } from "@/data/site";
 
 const PHRASES = ["fast load times", "reliable state management", "accessible interfaces"];
 
-/** The belief, lit word by word as it comes into view, beside three senior-level stories drawn as blueprints. */
+/** The belief, lit word by word as it comes into view, beside four short stories drawn as blueprints. */
 export function Craft({ belief, items }: { belief: string; items: CraftItem[] }) {
   const words = belief.split(" ");
   // Which words belong to the three phrases, so they get the accent and an underline that draws in.
@@ -81,6 +81,21 @@ function Diagram({ i }: { i: number }) {
       <circle className="dot" r="6" style={{ offsetPath: "path('M30 120 H 390')" }} />
     </svg>
   );
+  if (i === 3) return (
+    <svg viewBox="0 0 420 240" role="img" aria-label="My spec goes to several agents, their work goes through tests, and I decide what ships">
+      <rect className="bx" x="14" y="96" width="84" height="48" rx="10" style={d(0)} /><text x="30" y="124" style={d(0.3)}>My spec</text>
+      {[0, 1, 2].map((k) => (
+        <g key={k}>
+          <path className="ln" d={`M98 120 C 122 120, 118 ${48 + k * 72}, 142 ${48 + k * 72}`} style={d(0.3 + k * 0.1, 110)} />
+          <rect className="bx" x="142" y={28 + k * 72} width="74" height="40" rx="10" style={d(0.45 + k * 0.12)} /><text x="158" y={52 + k * 72} style={d(0.7 + k * 0.12)}>Agent</text>
+          <path className="ln" d={`M216 ${48 + k * 72} C 240 ${48 + k * 72}, 234 120, 258 120`} style={d(0.8 + k * 0.1, 110)} />
+        </g>
+      ))}
+      <rect className="bx" x="258" y="96" width="66" height="48" rx="10" style={d(1)} /><text x="273" y="124" style={d(1.2)}>Tests</text>
+      <path className="ln" d="M324 120 H 346" style={d(1.25, 22)} />
+      <rect className="bx" x="346" y="92" width="62" height="56" rx="12" style={d(1.3)} /><text x="357" y="124" style={d(1.5)}>I ship</text>
+    </svg>
+  );
   return (
     <svg viewBox="0 0 420 240" role="img" aria-label="Four Lighthouse scores fill to 90 plus">
       {["Perf", "A11y", "Best", "SEO"].map((l, k) => (
@@ -95,7 +110,7 @@ function Diagram({ i }: { i: number }) {
   );
 }
 
-/** Three stories as blueprints: pick a tab and its diagram draws itself beside the story. */
+/** Four stories as blueprints: pick a tab and its diagram draws itself beside the story. */
 function Blueprint({ items }: { items: CraftItem[] }) {
   const [at, setAt] = useState(0);
   const [seen, setSeen] = useState(false);
@@ -127,7 +142,6 @@ function Blueprint({ items }: { items: CraftItem[] }) {
           <h3>{w.title}</h3>
           <p>{w.body}</p>
           <p className="bp-stat"><b>{w.big}</b> {w.unit} <span>· {w.sub}</span></p>
-          <div className="where">{w.where.map((x) => <span key={x}>{x}</span>)}</div>
         </div>
       </div>
     </div>

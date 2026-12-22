@@ -13,11 +13,10 @@ One page, designed to read like a short story: who I am, how I work, three produ
 | Section | What it does |
 | --- | --- |
 | **Intro** | My title and a short description beside a drawn computer. On landing a hand waves from the screen, then its arm stretches down to the first project as you scroll. Hovering the computer sends the hand to nudge Resume; clicking it changes the app on screen. Stack chips jump to where I used each tool. |
-| **Work** | PetuFit, LearnIT and Saanjali's Universe. Large, slightly angled phone and browser shots with scroll parallax, a strip of key facts under each, and the numbers that matter. |
+| **Work** | One stage for PetuFit, LearnIT and Saanjali's Universe. Use the tabs or swipe: real app screens rise in, code runs until its tests pass, and the site's own Moon, Earth and Jupiter drift past. The hero's hand switches it on with a tap, and the page takes on each project's colours. |
 | **Case studies** | Tap a project and its case study opens as its own page, rising into place with a short slide-up. Each has the problem, a decision log (what each choice gained and what it cost), the numbers, a "check it yourself" list and what's next. Every case study has a shareable address at `/work/<slug>`; "All work" returns to the same project card. |
-| **How I work** | The line *"I care about the parts users never see but always feel"* lights up word by word as it comes into view. Beside it, three senior-level stories drawn as blueprints that sketch themselves: several brands flowing through validated config into one codebase, a pull request passing Vitest, end-to-end and visual checks before merge, and four Lighthouse scores filling to 90+. Pick a story with the tabs or the arrow keys. |
-| **Experience** | Sigma World, Suzuki Digital, Webcubator and So City on a timeline whose line draws itself as you read. |
-| **AI** | *Agents draft. Tests decide. I ship.* What I own (architecture and boundaries, security, the spec, review and the final call) set apart from where AI helps (drafts against my spec, research, scaffolding, a second opinion). Below it, AI features I built into products with their guardrails: PetuFit's coach runs server-side with validated answers and daily caps, LearnIT's hints time out and fall back to hand-written ones, and its curriculum went live only after 874 checks. |
+| **How I work** | One sentence lights up word by word as it comes into view. Beside it, four short stories drawn as blueprints that sketch themselves: many brands in one codebase, checks on every pull request, four Lighthouse scores filling to 90+, and how AI drafts go through tests before I ship. Pick one with the tabs or the arrow keys. |
+| **Experience** | Sigma World, Suzuki Digital, Webcubator and So City on a timeline whose line draws itself as you read. Tap a role to open it. |
 | **Skills** | Grouped as sticky notes. Tap any skill to see where I used it, at work or in my own projects. |
 | **Contact** | Email (with a small copy button), LinkedIn, GitHub and the résumé PDF. |
 
@@ -99,7 +98,8 @@ src/
     icon.png, apple-icon.png, favicon.ico, manifest.ts, robots.ts, sitemap.ts
     page.tsx              the one-page site, section by section
     work/[slug]/page.tsx  each case study as its own page
-    globals.css           all styles, including the section colour "worlds"
+    home.css              the project stage and homepage spacing
+    globals.css           shared styles, including the section colour "worlds"
   components/
     Rail.tsx              reading rail (desktop) and dock (mobile)
     World.tsx             blends the page colours by scroll position
@@ -109,10 +109,9 @@ src/
     Craft.tsx             "How I work": lit sentence and the self-drawing blueprints
     Header.tsx            name, RB monogram and theme switch
     BackToTop.tsx         back-to-top button near the end of the page
-    Projects.tsx          project cards with parallax; each links to its case study
+    Stage.tsx             the project stage: three projects, one visual at a time
     CaseContent.tsx       the case study itself
     Skills.tsx            sticky-note skills with the "where I used it" card
-    Lanes.tsx             the agents diagram in the AI section
     Timeline.tsx          experience timeline
     CopyEmail.tsx         copy-email button
     Reveal.tsx            section content entrance, once per page load
