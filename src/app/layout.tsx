@@ -32,16 +32,16 @@ export const metadata: Metadata = {
     siteName: profile.name,
     locale: "en_IN",
     title,
-    description: "Selected projects, the decisions behind them, and how to check them yourself.",
+    description: profile.intro,
     images: [{
-      url: "/portfolio-share.png",
+      url: "/portfolio-share.png?v=2", // raise the number when the image changes, so apps fetch it again
       type: "image/png",
       width: 1200,
       height: 630,
       alt: "Rishabh Bandooni, Senior Frontend Engineer at Sigma World, beside a drawing of a computer with a hand waving hello from its screen.",
     }],
   },
-  twitter: { card: "summary_large_image", title, description: "Selected projects, the decisions behind them, and how to check them yourself." },
+  twitter: { card: "summary_large_image", title, description: profile.intro },
   robots: { index: true, follow: true },
   formatDetection: { telephone: false },
 };

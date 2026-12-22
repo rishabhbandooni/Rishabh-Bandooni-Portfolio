@@ -62,7 +62,7 @@ export function Stage({ projects }: { projects: Project[] }) {
                   <p>{c.line}</p>
                   <span className="slide-stat"><b>{c.stat[0]}</b> {c.stat[1]}</span>
                   <div className="slide-act">
-                    <a className="btn-live" href={p.peek?.url ?? p.url} target="_blank" rel="noopener noreferrer">{c.cta} ↗</a>
+                    <a className="btn-live" href={p.peek?.url ?? p.url} target="_blank" rel="noopener noreferrer">{c.cta}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></a>
                     <Link className="btn-case" href={`/work/${p.slug}`}>Case study</Link>
                   </div>
                 </div>

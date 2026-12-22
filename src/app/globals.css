@@ -164,7 +164,7 @@ img { max-width: 100%; }
 .bp-text h3 { font-family: var(--disp); font-size: 24px; font-weight: 800; letter-spacing: -.025em; line-height: 1.15; }
 .bp-text p { color: var(--ink2); font-size: 15px; line-height: 1.55; }
 .bp-text .bp-stat { color: var(--ink); font-size: 14px; }
-.bp-stat b { font-family: var(--disp); font-size: 22px; font-weight: 800; letter-spacing: -.03em; }
+.bp-stat b { margin-right: 3px; font-family: var(--disp); font-size: 22px; font-weight: 800; letter-spacing: -.03em; }
 .bp-stat span { color: var(--mute); }
 
 .sec { padding: 96px 0; }

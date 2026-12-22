@@ -18,16 +18,18 @@ export async function generateMetadata({ params }: { params: Params }, parent: R
   if (!p) return {};
 
   const path = `/work/${p.slug}`;
+  const share = { title: `${p.name} · case study`, description: p.hook };
+  const { openGraph, twitter } = await parent;
   return {
     title: `${p.name} case study`,
     description: `${p.hook} ${p.line}`,
     alternates: { canonical: path },
     openGraph: {
-      title: `${p.name} · case study`,
-      description: p.hook,
+      ...share,
       url: path,
-      images: (await parent).openGraph?.images,
+      images: openGraph?.images,
     },
+    twitter: { card: "summary_large_image", ...share, images: twitter?.images },
   };
 }
 
