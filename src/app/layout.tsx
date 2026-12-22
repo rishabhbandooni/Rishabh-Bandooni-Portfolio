@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Hanken_Grotesk, IBM_Plex_Mono } from "next/font/google";
+import { Dela_Gothic_One, Hanken_Grotesk, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 import { profile } from "@/data/site";
 import { SITE_URL } from "@/lib/url";
@@ -11,6 +11,8 @@ import { BackToTop } from "@/components/BackToTop";
 const hanken = Hanken_Grotesk({ subsets: ["latin"], variable: "--font-hanken", display: "swap" });
 // Labels only, never in the first screen's headline: load it without competing with the headline font
 const plex = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-plex", display: "swap", preload: false });
+// The hero headline only
+const dela = Dela_Gothic_One({ subsets: ["latin"], weight: "400", variable: "--font-dela", display: "swap" });
 
 const title = `${profile.name}: ${profile.role}`;
 const description = "Senior frontend engineer with 5+ years of React, Next.js and TypeScript. Case studies on PetuFit, LearnIT and Saanjali's Universe: the decisions, what they cost, and how to check them.";
@@ -36,7 +38,7 @@ export const metadata: Metadata = {
       type: "image/png",
       width: 1200,
       height: 630,
-      alt: "Rishabh Bandooni, Senior Frontend Engineer: I build interfaces people use every day. Screenshots of PetuFit and LearnIT.",
+      alt: "Rishabh Bandooni, Senior Frontend Engineer at Sigma World, beside a drawing of a computer with a hand waving hello from its screen.",
     }],
   },
   twitter: { card: "summary_large_image", title, description: "Selected projects, the decisions behind them, and how to check them yourself." },
@@ -63,7 +65,7 @@ const person = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${hanken.variable} ${plex.variable}`} data-scroll-behavior="smooth" suppressHydrationWarning>
+    <html lang="en" className={`${hanken.variable} ${plex.variable} ${dela.variable}`} data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
       </head>

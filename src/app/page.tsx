@@ -6,10 +6,10 @@ import { Disclosure } from "@/components/Disclosure";
 import { Lanes } from "@/components/Lanes";
 import { Projects } from "@/components/Projects";
 import { Rail, type Section } from "@/components/Rail";
-import { Shell } from "@/components/Shell";
+import { Reach } from "@/components/Reach";
 import { Reveal } from "@/components/Reveal";
 import { Skills } from "@/components/Skills";
-import { TermToggle } from "@/components/TermToggle";
+import { StackChips } from "@/components/StackChips";
 import { Timeline } from "@/components/Timeline";
 import { World } from "@/components/World";
 
@@ -32,20 +32,18 @@ export default function Home() {
         <section id="top" data-w="home" className="hero wrap">
           <div className="hero-l">
             <div className="in-head">
-              <h1>I build interfaces <br />people use <em className="nw">every day.</em></h1>
-              <span className="chip"><i />Senior Frontend Developer at Sigma World</span>
+              <h1>Senior Frontend <em>Engineer</em></h1>
+              <span className="chip"><i />Now at Sigma World</span>
             </div>
             <div className="in-desc">
-              <p>{profile.intro.split("Frontend is more than layout to me.")[0]}<strong className="hi">Frontend is more than layout to me.</strong>{profile.intro.split("Frontend is more than layout to me.")[1]}</p>
+              <p>{profile.intro.split("Frontend is more than layout to me:")[0]}<strong className="hi">Frontend is more than layout to me:</strong>{profile.intro.split("Frontend is more than layout to me:")[1]}</p>
             </div>
             <div className="row in-cta">
-              <a className="btn accent" href="/resume.pdf">Resume</a>
-              <TermToggle />
+              <a className="btn accent" href="/resume.pdf">Resume<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></a>
             </div>
+            <StackChips />
           </div>
-          <div className="in-term" id="term">
-            <Suspense fallback={null}><Shell /></Suspense>
-          </div>
+          <Suspense fallback={null}><Reach /></Suspense>
         </section>
 
         <section id="work" className="sec">
