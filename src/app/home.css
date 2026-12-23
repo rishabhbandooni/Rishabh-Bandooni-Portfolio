@@ -109,6 +109,14 @@ body:has(.home) { background: #f5f6f3; }
   .contact .mailrow { grid-area: 2 / 2; align-self: end; flex-wrap: nowrap; } .contact .mail { font-size: clamp(18px, 1.6vw, 22px); white-space: nowrap; } .contact .mailrow button { flex: none; }
   .contact .links { grid-area: 3 / 2; }
 }
+/* Beside the side menu, each section fills the screen (up to 1080px on very tall ones).
+   --h is roughly the content's height, so it starts out centred; the space above stays put when a job opens, so the card you clicked doesn't move */
+@media (min-width: 1200px) {
+  .home > section { --screen: min(100svh, 1080px); }
+  #work { --h: 746px; } #experience { --h: 500px; } #craft { --h: 555px; } #skills { --h: 623px; }
+  #work, #experience, #craft, #skills { min-height: var(--screen); }
+  .home .sec, .home .craft-in { padding-top: max(96px, (var(--screen) - var(--h)) / 2); }
+}
 
 @media (max-width: 899px) {
   .slide { height: clamp(520px, calc(100svh - 230px), 640px); grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; }
