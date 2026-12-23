@@ -10,7 +10,7 @@ const THRESHOLD = 8; // ignore scroll jitter smaller than this
 const MENU = [["work", "Work"], ["experience", "Experience"], ["skills", "Skills"], ["contact", "Contact"]];
 
 /**
- * Desktop: name and theme switch stay pinned top left, as before.
+ * Desktop: plain name top left and theme switch top right, both scroll away with the page.
  * Mobile: the full name sits top left and the switch top right (the switch scrolls away with the page). On phones the switch is in the menu.
  * Scrolling down fades the name out; scrolling up brings back a compact "RB"; the top restores the full name.
  * Below 1200px, where the reading rail is hidden, a menu button opens a full-screen list of sections.

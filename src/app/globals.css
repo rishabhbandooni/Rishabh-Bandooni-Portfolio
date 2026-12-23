@@ -88,10 +88,16 @@ img { max-width: 100%; }
 .menu > a { padding: 12px 0; font: 700 17px var(--disp); } .menu > a span { border-bottom: 2px solid; }
 @starting-style { .menu[open] { opacity: 0; } .menu[open] nav a { opacity: 0; transform: translateY(14px); } .menu[open] .x::before { transform: translateY(-3.5px); } .menu[open] .x::after { transform: translateY(3.5px); } }
 .menu .theme { display: none; }
+/* The name and theme switch are plain, so they scroll away with the page instead of running over it. The menu button stays */
+.corner { position: absolute; justify-content: flex-end; }
+.corner .name { position: absolute; top: 0; left: -21px; }
+.corner .name, .corner > .theme { background: none; border-color: transparent; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
+@media (min-width: 861px) and (max-width: 1199px) { .corner { right: 76px; } .burger { position: fixed; top: 16px; right: 20px; margin: 0; } }
+@media (max-width: 860px) { .corner .name { left: -17px; } }
 /* Phones: just the name and the menu lines. The theme switch is in the menu, beside its close button */
 @media (max-width: 560px) {
   .corner > .theme { display: none; }
-  .corner .name { position: absolute; top: 0; left: -13px; background: none; border-color: transparent; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .corner .name { left: -13px; }
   .menu .theme { display: grid; position: absolute; top: 14px; right: 68px; background: none; border-color: transparent; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
   /* The menu button gets its background back as soon as the page moves under it */
   @media (prefers-reduced-motion: no-preference) {
