@@ -16,7 +16,7 @@ const plex = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500"], variabl
 const dela = localFont({ src: "./fonts/dela-gothic-one-latin.woff2", weight: "400", variable: "--font-dela", display: "swap" });
 
 const title = `${profile.name}: ${profile.role}`;
-const description = "Senior frontend engineer with 5+ years of React, Next.js and TypeScript. Case studies on PetuFit, LearnIT and Saanjali's Universe: the decisions, what they cost, and how to check them.";
+const description = "Rishabh Bandooni is a senior frontend engineer in Delhi NCR with 5+ years of React, Next.js and TypeScript. See the work, experience and resume.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
