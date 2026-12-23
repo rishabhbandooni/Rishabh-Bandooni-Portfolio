@@ -5,9 +5,9 @@ import type { Project } from "@/data/site";
 import { prefersReducedMotion, spring } from "@/lib/kit";
 
 const pad = (n: number) => String(n + 1).padStart(2, "0");
-const TOC = [["problem", "Problem"], ["features", "What it does"], ["decisions", "Challenges"], ["numbers", "Numbers"], ["check", "Check it"], ["next", "What's next"]] as const;
+const TOC = [["problem", "Problem"], ["features", "What it does"], ["decisions", "Challenges"], ["check", "Check it"], ["next", "What's next"]] as const;
 
-/** The full case study in a ledger style: problem, decision log with gains and costs, numbers, things to verify. */
+/** The case study: numbers first, then the problem, features (a sideways row on phones), and decisions that open on tap with their gains and costs. */
 export function CaseContent({ p, index, root, next }: {
   p: Project;
   index: number;
@@ -73,6 +73,7 @@ export function CaseContent({ p, index, root, next }: {
       <div className="chero">
         <Gallery p={p} />
       </div>
+      <div className="nums">{p.numbers.map((x) => <div key={x.l}><b data-count={x.v}>{x.v}</b><span>{x.l}</span></div>)}</div>
       <div className="cbody">
         <nav className="toc" aria-label="On this page">
           {TOC.map(([id, label]) => <a key={id} href={`#${id}-${p.slug}`} className={on === id ? "on" : ""} onClick={jump(id)}>{label}</a>)}
@@ -81,7 +82,7 @@ export function CaseContent({ p, index, root, next }: {
           <section id={`problem-${p.slug}`}>
             <h2>The problem</h2>
             <p className="p">{p.problem}</p>
-            <p className="p" style={{ marginTop: 12 }}>{p.built}</p>
+            <details className="more"><summary>What I built</summary><p className="p">{p.built}</p></details>
           </section>
           {p.features && (
             <section id={`features-${p.slug}`}>
@@ -95,33 +96,30 @@ export function CaseContent({ p, index, root, next }: {
             <h2>Challenges and decisions</h2>
             <p className="p sub-p">What was hard, how I solved it, and what each choice gained and cost.</p>
             {p.decisions.map((d, k) => (
-              <div className="entry" key={d.q}>
-                <span className="id">#{pad(k)}</span>
-                <h3>{d.q}</h3>
+              <details className="more" key={d.q} open={k === 0}>
+                <summary>{d.q}</summary>
                 <p className="p">{d.a}</p>
                 <div className="diff">
                   <div className="add"><span>+</span><span>{d.gain}</span></div>
                   <div className="del"><span>−</span><span>{d.cost}</span></div>
                 </div>
-              </div>
+              </details>
             ))}
           </section>
-          <section id={`numbers-${p.slug}`}>
-            <h2>By the numbers</h2>
-            <div className="nums">{p.numbers.map((x) => <div key={x.l}><b data-count={x.v}>{x.v}</b><span>{x.l}</span></div>)}</div>
-          </section>
           <section id={`check-${p.slug}`}>
-            <h2>Check it yourself</h2>
-            <ul className="check">
-              {p.proof.map((t, k) => (
-                <li key={t}>
-                  <button type="button" aria-pressed={ticked[k] ?? false} onClick={() => setTicked((a) => a.map((v, j) => (j === k ? !v : v)))}>
-                    <span className="bx"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" /></svg></span>
-                    <span className="t">{t}</span>
-                  </button>
-                </li>
-              ))}
-            </ul>
+            <details className="more">
+              <summary>Check it yourself</summary>
+              <ul className="check">
+                {p.proof.map((t, k) => (
+                  <li key={t}>
+                    <button type="button" aria-pressed={ticked[k] ?? false} onClick={() => setTicked((a) => a.map((v, j) => (j === k ? !v : v)))}>
+                      <span className="bx"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" /></svg></span>
+                      <span className="t">{t}</span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </details>
           </section>
           <section id={`next-${p.slug}`}>
             <h2>What&rsquo;s next</h2>
