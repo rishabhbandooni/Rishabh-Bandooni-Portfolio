@@ -6,8 +6,8 @@ import { isDark, onThemeChange } from "@/lib/theme";
 const smooth = (t: number) => { const x = Math.min(1, Math.max(0, t)); return x * x * (3 - 2 * x); };
 
 /**
- * The page takes on the colours of the section you're reading. Near each boundary the two
- * sections' colours blend with your scroll position, so the change is continuous, not a switch.
+ * The fixed parts (menu button, side rail, back to top) take on the colours of the section you're reading,
+ * blending near each boundary. The sections' own backgrounds are in home.css.
  * With `fixed`, the page simply stays in that world (used by the case study pages).
  */
 export function World({ fixed }: { fixed?: string }) {

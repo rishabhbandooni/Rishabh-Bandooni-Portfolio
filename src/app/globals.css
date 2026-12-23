@@ -155,12 +155,12 @@ html:has(.menu[open]) { overflow: hidden; }
 
 /* Craft: the sentence lights up, then three small proofs */
 .craft-in { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 56px; align-items: center; padding: 120px 0; }
-.belief p { font-family: var(--disp); font-size: clamp(28px, 2.9vw, 42px); line-height: 1.18; letter-spacing: -.03em; font-weight: 800; }
+.belief p { font-family: var(--disp); font-size: clamp(20px, 2.1vw, 30px); line-height: 1.18; letter-spacing: -.03em; font-weight: 800; }
 .belief .w { --lit: clamp(0, calc(var(--p, 0) * var(--n) - var(--i) + 1), 1); color: color-mix(in srgb, var(--ink) calc(52% + 48% * var(--lit)), var(--bg)); transition: color .12s linear; }
 .belief .w.k { color: color-mix(in srgb, var(--acc) calc(100% * var(--lit)), color-mix(in srgb, var(--ink) 52%, var(--bg))); }
 .belief .k { background-image: linear-gradient(var(--acc), var(--acc)); background-repeat: no-repeat; background-position: 0 92%;
   background-size: calc(clamp(0, var(--p, 0) * var(--n) - var(--i), 1) * 100%) 3px; }
-.belief .kick { margin-bottom: 18px; font-weight: 500; }
+.belief h2 { margin-bottom: 14px; }
 .belief .note-line { margin-top: 22px; font-size: 15px; color: var(--ink2); max-width: 40ch; }
 
 /* Senior-level work as blueprints: a tab, a diagram that sketches itself, and the story */
@@ -201,7 +201,7 @@ html:has(.menu[open]) { overflow: hidden; }
 .sec { padding: 96px 0; }
 /* Section header: the description sits right under the heading, readable at every width */
 .head { display: grid; gap: 12px; margin-bottom: 32px; }
-.head h2 { font-family: var(--disp); font-size: clamp(28px, 3.4vw, 42px); letter-spacing: -.035em; font-weight: 800; line-height: 1.05; }
+.head h2, .belief h2 { font-family: var(--disp); font-size: clamp(28px, 3.4vw, 42px); letter-spacing: -.035em; font-weight: 800; line-height: 1.05; }
 .head p { color: var(--ink2); font-size: clamp(16px, 1.3vw, 18px); line-height: 1.55; max-width: 58ch; }
 .kick { display: block; color: var(--acc); margin-bottom: 8px; }
 
@@ -249,8 +249,9 @@ html:has(.menu[open]) { overflow: hidden; }
 .tag { font-family: var(--mono); font-size: 11px; padding: 4px 9px; border-radius: 6px; background: var(--sel); color: var(--acc); }
 
 /* Contact (as in E) */
-.contact { min-height: 88vh; display: grid; align-content: center; gap: 24px; padding: 120px 0 60px; }
-.contact h2 { font-family: var(--disp); font-size: clamp(40px, 5.6vw, 68px); letter-spacing: -.045em; font-weight: 800; line-height: 1.02; max-width: 16ch; }
+.contact { display: grid; align-content: center; gap: 18px; }
+.contact h2 { font-family: var(--disp); font-size: clamp(30px, 4.6vw, 56px); letter-spacing: -.035em; font-weight: 800; line-height: 1.08; max-width: 21ch; text-wrap: balance; }
+.contact .kick { margin: 0; font: 800 clamp(18px, 1.6vw, 22px)/1.1 var(--disp); letter-spacing: -.02em; }
 .contact .lead { color: var(--ink2); font-size: 18px; max-width: 46ch; }
 .mailrow { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .mail { font-family: var(--disp); font-size: clamp(20px, 2.6vw, 30px); font-weight: 700; border-bottom: 3px solid currentColor; width: fit-content; transition: color .2s; word-break: break-all; }

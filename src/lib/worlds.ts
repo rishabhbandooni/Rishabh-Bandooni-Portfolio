@@ -1,4 +1,4 @@
-// The colours of each section ("world"). The page blends between them as you scroll.
+// The colours of each section ("world"). The fixed parts of the page blend between them as you scroll; the sections' own backgrounds are in home.css.
 export type Palette = { bg: string; ink: string; card: string; acc: string };
 type World = { light: Palette; dark?: Palette };
 

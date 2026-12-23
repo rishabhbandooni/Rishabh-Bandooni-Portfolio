@@ -35,7 +35,7 @@ export function Craft({ belief, items }: { belief: string; items: CraftItem[] })
   return (
     <div className="wrap craft-in" data-enter>
       <div className="belief">
-        <h2 className="kick mono">How I work</h2>
+        <h2>How I work</h2>
         <p ref={line} style={{ "--n": words.length } as React.CSSProperties}>
           {words.map((w, i) => (
             <span key={i}><span className={`w${key.has(i) ? " k" : ""}`} style={{ "--i": i } as React.CSSProperties}>{w}</span>{i < words.length - 1 ? " " : ""}</span>

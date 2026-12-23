@@ -44,14 +44,14 @@ export default function Home() {
 
         <section id="work" className="sec">
           <div className="wrap" data-enter>
-            <div className="head" data-w={projects[0].slug}><div><span className="kick mono">Selected work</span><h2>What I build after work</h2></div></div>
+            <div className="head" data-w={projects[0].slug}><div><h2>Work</h2><p>What I build after work</p></div></div>
             <Stage projects={projects} />
           </div>
         </section>
 
         <section id="experience" data-w="exp" className="sec">
           <div className="wrap" data-enter>
-            <div className="head"><div><span className="kick mono">Experience</span><h2>Where I&rsquo;ve worked</h2></div></div>
+            <div className="head"><div><h2>Experience</h2><p>Where I&rsquo;ve worked</p></div></div>
             <Timeline jobs={experience.map((j) => ({ ...j, points: j.points.slice(0, 3) }))} />
           </div>
         </section>
@@ -63,7 +63,7 @@ export default function Home() {
         <section id="skills" data-w="skills" className="sec">
           <div className="wrap" data-enter>
             <div className="head">
-              <div><span className="kick mono">Skills</span><h2>What I&rsquo;m good with</h2></div>
+              <div><h2>Skills</h2><p>What I&rsquo;m good with</p></div>
               <p>Tap any skill to see where I used it, at work or in my own projects.</p>
             </div>
             <Skills skills={skills} uses={uses} />
@@ -72,7 +72,7 @@ export default function Home() {
 
         <section id="contact" data-w="contact">
           <div className="wrap contact" data-enter>
-            <span className="kick mono">Contact</span>
+            <span className="kick">Contact</span>
             <h2>Building something people rely on? Let&rsquo;s talk.</h2>
             <p className="lead">I&rsquo;m based in Delhi NCR and open to senior frontend roles across India.</p>
             <div className="mailrow">

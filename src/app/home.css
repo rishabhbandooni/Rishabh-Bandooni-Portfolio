@@ -1,6 +1,33 @@
 /* The homepage only: the project stage, and tighter spacing around the other sections */
-.home .sec { padding: 72px 0; }
-.home .head { margin-bottom: 22px; }
+.home .sec { padding: 60px 0; }
+
+/* Each section has its own pale colour with a straight edge, so it's clear where one ends and the next starts.
+   The body keeps the intro's colour. World.tsx still colours the fixed parts: menu button, side rail, back to top */
+body:has(.home) { background: #f5f6f3; }
+:root[data-theme="dark"] body:has(.home) { background: #14170f; }
+.home > section + section { background: var(--bg); color: var(--ink); transition: background-color .5s ease-out;
+  --ink2: color-mix(in srgb, var(--ink) 78%, var(--bg)); --mute: color-mix(in srgb, var(--ink) 70%, var(--bg));
+  --line: color-mix(in srgb, var(--ink) 13%, var(--bg)); --sel: color-mix(in srgb, var(--acc) 12%, var(--bg)); }
+#work { --bg: #e4f0e0; --ink: #15201a; --card: #fbfdfa; --acc: #2f6a3a; }
+#work:has([data-w="learnit"]) { --bg: #e3eafa; --ink: #131b33; --acc: #2a56c4; }
+#work:has([data-w="saanjali"]) { --bg: #ebe5f6; --ink: #1d1830; --acc: #6a40ae; }
+#experience { --bg: #fafaf8; --ink: #15171c; --card: #fff; --acc: #3b4a8c; }
+#craft { --bg: #e9ebfa; --ink: #1b1d3a; --card: #fff; --acc: #4840cc; }
+#skills { --bg: #faf6ee; --ink: #1b1712; --card: #fffdf9; --acc: #80530f; }
+#contact { --bg: #f8e5da; --ink: #2a140c; --card: #fff9f5; --acc: #97391a; }
+:root[data-theme="dark"] #work { --bg: #15281b; --ink: #e4f1e2; --card: #1e3626; --acc: #9fdcaa; }
+:root[data-theme="dark"] #work:has([data-w="learnit"]) { --bg: #16213f; --ink: #e3e9fb; --card: #202d52; --acc: #9db7ff; }
+:root[data-theme="dark"] #work:has([data-w="saanjali"]) { --bg: #211939; --ink: #f2eefb; --card: #2e244c; --acc: #f2cf6b; }
+:root[data-theme="dark"] #experience { --bg: #12151c; --ink: #e8eaf0; --card: #1c212e; --acc: #a9b7ff; }
+:root[data-theme="dark"] #craft { --bg: #1f2342; --ink: #eceeff; --card: #2b3056; --acc: #c6f36b; }
+:root[data-theme="dark"] #skills { --bg: #191611; --ink: #f1ebe1; --card: #2a241b; --acc: #e8b964; }
+:root[data-theme="dark"] #contact { --bg: #331f21; --ink: #f6e6dc; --card: #472d2f; --acc: #f2a27f; }
+
+/* The intro fills the first screen, Contact fills the last one, footer included */
+.home .hero { min-height: 100svh; }
+@media (min-width: 561px) and (max-width: 899px) { .home .hero { align-content: center; } }
+#contact { display: flex; flex-direction: column; min-height: 100lvh; }
+.home .head { margin-bottom: 26px; }
 
 .stage-tabs { display: flex; gap: 8px; margin-bottom: 18px; }
 .stage-tabs button { min-height: 44px; padding: 0 18px; border-radius: 999px; border: 2px solid color-mix(in srgb, var(--ink) 40%, var(--bg)); background: transparent; color: var(--ink); font-size: 15px; font-weight: 700; white-space: nowrap; cursor: pointer; transition: background-color .25s, color .25s, transform .3s cubic-bezier(.34, 1.7, .5, 1); }
@@ -69,10 +96,19 @@
 @keyframes comet { 0% { opacity: 0; transform: none; } 2% { opacity: .9; } 11%, 100% { opacity: 0; transform: translateX(-620px); } }
 
 /* The other sections, tightened */
-.home .craft-in { padding: 72px 0; }
+.home .craft-in { padding: 60px 0; }
 .home .bp-tabs button { min-width: 72px; }
 .home .ent { margin-bottom: 12px; }
-.home .contact { min-height: 64vh; padding: 72px 0 48px; }
+.home .contact { flex: 1; padding: 60px 0 24px; }
+@media (min-width: 900px) {
+  .home .sec, .home .craft-in { padding: 96px 0; }
+  .home .craft-in { align-items: start; }
+  /* Message on the left, ways to reach me on the right */
+  .home .contact { grid-template-columns: minmax(0, 1fr) auto; column-gap: 48px; }
+  .contact > * { grid-column: 1; }
+  .contact .mailrow { grid-area: 2 / 2; align-self: end; flex-wrap: nowrap; } .contact .mail { font-size: clamp(18px, 1.6vw, 22px); white-space: nowrap; } .contact .mailrow button { flex: none; }
+  .contact .links { grid-area: 3 / 2; }
+}
 
 @media (max-width: 899px) {
   .slide { height: clamp(520px, calc(100svh - 230px), 640px); grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; }
@@ -90,9 +126,6 @@
   .moon { left: 56%; top: 52%; width: min(230px, 58%); } .earth { left: 17%; top: 78%; width: 78px; } .jupiter { left: 92%; top: 13%; width: 128px; }
 }
 @media (max-width: 560px) {
-  .home .sec, .home .craft-in { padding: 52px 0; }
-  /* The last section fills the screen, footer included */
-  #contact { display: flex; flex-direction: column; min-height: 100lvh; } #contact .contact { flex: 1; min-height: 0; }
   .stage-tabs { gap: 6px; } .stage-tabs button { padding: 0 12px; font-size: 13.5px; }
   .stage { border-radius: 24px; box-shadow: 4px 5px 0 var(--edge); } :root[data-theme="dark"] .stage { box-shadow: 4px 5px 0 #d9ee72; }
   .home .craft-in { gap: 28px; } .home .bp-tabs { gap: 6px; } .home .bp-tabs button { padding: 9px 11px; font-size: 13px; min-width: 58px; } .home .note-line { display: none; }
