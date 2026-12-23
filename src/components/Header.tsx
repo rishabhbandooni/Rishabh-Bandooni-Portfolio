@@ -54,7 +54,7 @@ export function Header({ name }: { name: string }) {
         <nav aria-label="Sections">
           {MENU.map(([id, label]) => <Link key={id} href={`/#${id}`} onClick={close}>{label}</Link>)}
         </nav>
-        <a href="/Rishabh_Bandooni_Resume.pdf"><span>Resume</span> ↗</a>
+        <a href="/Rishabh_Bandooni_Resume.pdf" target="_blank" rel="noopener"><span>Resume</span> ↗</a>
       </dialog>
     </div>
   );

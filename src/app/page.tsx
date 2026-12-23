@@ -32,7 +32,7 @@ export default function Home() {
             <div className="in-head">
               <h1>Senior Frontend <em>Engineer</em></h1>
               <span className="chip"><i />Now at Sigma World</span>
-              <a className="cv" href="/Rishabh_Bandooni_Resume.pdf"><span>Resume</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></a>
+              <a className="cv" href="/Rishabh_Bandooni_Resume.pdf" target="_blank" rel="noopener"><span>Resume</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></a>
             </div>
             <div className="in-desc">
               <p>{profile.intro}</p>
@@ -82,7 +82,7 @@ export default function Home() {
             <div className="links">
               <a href={profile.links.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
               <a href={profile.links.github} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-              <a href="/Rishabh_Bandooni_Resume.pdf">Résumé ↗</a>
+              <a href="/Rishabh_Bandooni_Resume.pdf" target="_blank" rel="noopener">Résumé ↗</a>
             </div>
           </div>
           <footer className="foot wrap">© 2026 {profile.name}</footer>

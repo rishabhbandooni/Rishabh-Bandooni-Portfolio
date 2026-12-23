@@ -51,6 +51,7 @@ export function Reach() {
   const hello = useRef<SVGGElement>(null);
   const hover = useRef<(on: boolean) => void>(() => {});
   const [app, setApp] = useState(1); // LearnIT first
+  const [visit, setVisit] = useState(0); // a new number plays the hello again
 
   const bounce = () => {
     const el = box.current!;
@@ -58,6 +59,15 @@ export function Reach() {
     el.setAttribute("data-bounce", "");
     setTimeout(() => el.removeAttribute("data-bounce"), 900);
   };
+
+  // Wave again when the first one went unseen: the page loaded in the background, or came back from the browser's Back cache
+  useEffect(() => {
+    const again = () => setVisit((v) => v + 1);
+    const onShow = (e: PageTransitionEvent) => { if (e.persisted) again(); };
+    if (document.hidden) document.addEventListener("visibilitychange", again, { once: true });
+    addEventListener("pageshow", onShow);
+    return () => { document.removeEventListener("visibilitychange", again); removeEventListener("pageshow", onShow); };
+  }, []);
 
   useEffect(() => {
     if (prefersReducedMotion()) return;
@@ -191,7 +201,7 @@ export function Reach() {
           <ellipse rx="66" ry="19" className="portal" />
           <g clipPath="url(#outside)">
             <g ref={reach}>
-              <g className="arm-in" ref={hello}><g className="arm">
+              <g className="arm-in" ref={hello} key={visit}><g className="arm">
                 <rect x="-36" y="-6004" width="72" height="6014" fill="url(#knit)" className="ln" />
                 {HAND}
               </g></g>
@@ -199,7 +209,7 @@ export function Reach() {
           </g>
         </g>
         <g transform={`translate(${PORTAL.x} ${PORTAL.y}) rotate(${PORTAL.tilt})`} clipPath="url(#above)">
-          <g className="wave"><g className="wave-arm">
+          <g className="wave" key={visit}><g className="wave-arm">
             <rect x="-36" y="-96" width="72" height="500" fill="url(#knit)" className="ln" />
             <g transform="translate(0 -96)"><g className="wave-hand">
               <g className="wave-edge">{OPEN}</g><g className="hand">{OPEN}</g>

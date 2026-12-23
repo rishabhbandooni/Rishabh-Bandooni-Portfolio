@@ -91,6 +91,8 @@
 }
 @media (max-width: 560px) {
   .home .sec, .home .craft-in { padding: 52px 0; }
+  /* The last section fills the screen, footer included */
+  #contact { display: flex; flex-direction: column; min-height: 100lvh; } #contact .contact { flex: 1; min-height: 0; }
   .stage-tabs { gap: 6px; } .stage-tabs button { padding: 0 12px; font-size: 13.5px; }
   .stage { border-radius: 24px; box-shadow: 4px 5px 0 var(--edge); } :root[data-theme="dark"] .stage { box-shadow: 4px 5px 0 #d9ee72; }
   .home .craft-in { gap: 28px; } .home .bp-tabs { gap: 6px; } .home .bp-tabs button { padding: 9px 11px; font-size: 13px; min-width: 58px; } .home .note-line { display: none; }
