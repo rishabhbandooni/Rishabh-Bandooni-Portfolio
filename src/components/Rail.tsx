@@ -26,17 +26,19 @@ export function Rail({ sections }: { sections: Section[] }) {
     let raf = 0;
     const sync = () => {
       raf = 0;
-      const mid = innerHeight * 0.4;
-      let i = 0;
-      els.forEach((el, k) => { if (el && el.getBoundingClientRect().top <= mid) i = k; });
-      const r = els[i]?.getBoundingClientRect();
-      const f = r && i < els.length - 1 ? Math.min(1, Math.max(0, (mid - r.top) / r.height)) : 0;
+      const tops = els.map((el) => el?.getBoundingClientRect().top ?? 0);
+      // The dot sits on a label when that section's top is at the top of the screen, which is where its link lands
+      const i = Math.max(0, tops.findLastIndex((t) => t <= 1));
+      const f = i < els.length - 1 ? Math.min(1, Math.max(0, -tops[i] / (tops[i + 1] - tops[i]))) : 0;
       if (!s.dragging && track.current) setK(((i + f) / (els.length - 1)) * track.current.clientHeight);
-      setActive(i);
+      // The label changes a little earlier, once the next section fills most of the screen
+      setActive(Math.max(0, tops.findLastIndex((t) => t <= innerHeight * 0.4)));
     };
     const onScroll = () => { if (!raf) raf = requestAnimationFrame(sync); };
     addEventListener("scroll", onScroll, { passive: true });
     addEventListener("resize", onScroll);
+    const ro = new ResizeObserver(onScroll); // opening a job changes the page's height
+    ro.observe(document.body);
     raf = requestAnimationFrame(sync); // first measure after paint, not during load
 
     const k = knob.current!;
@@ -63,6 +65,7 @@ export function Rail({ sections }: { sections: Section[] }) {
     return () => {
       removeEventListener("scroll", onScroll);
       removeEventListener("resize", onScroll);
+      ro.disconnect();
       k.removeEventListener("pointerdown", down);
       k.removeEventListener("pointermove", move);
       k.removeEventListener("pointerup", up);
